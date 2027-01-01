@@ -1,5 +1,5 @@
 import { type Entry } from '../../entities/entities.types';
-import { addDaysToKey } from '../dates';
+import { addDaysToKey, isoToDateKey } from '../dates';
 import { MOOD_MARKS, TITLE_LENGTH } from './entries.constants';
 import { type DayMark, type NeighbourDays } from './entries.types';
 
@@ -34,7 +34,7 @@ export const getNeighbourDays = (entries: readonly Entry[], date: string): Neigh
 };
 
 export const getFirstDay = (entries: readonly Entry[], onboardedAt: string | null, today: string) => {
-  const days = [...entries.map(({ date }) => date), onboardedAt?.slice(0, 10) ?? today];
+  const days = [...entries.map(({ date }) => date), onboardedAt ? isoToDateKey(onboardedAt) : today];
   return days.sort()[0] ?? today;
 };
 

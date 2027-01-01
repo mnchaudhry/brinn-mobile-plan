@@ -9,7 +9,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 1. Clear and scaffold | Done |
 | 2. Tokens and theme | Done |
 | 3. Domain package | Done |
-| 4. Data layer | Not started |
+| 4. Data layer | Done |
 | 5. Mascot and shared components | Not started |
 | 6. Onboarding and tab shell | Not started |
 | 7. Add sheet | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 4: Data layer.
+Step 5: Mascot and shared components.
 
 ## Checks
 
