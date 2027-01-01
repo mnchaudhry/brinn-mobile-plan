@@ -18,10 +18,13 @@ export const GalleryScreen = () => {
   const { iconNames, toggleMode } = useGallery();
 
   return (
-    <Screen>
-      <BackHeader title="Gallery">
-        <Button isSmall title="Light or dark" variant="secondary" onPress={toggleMode} />
-      </BackHeader>
+    <Screen
+      header={
+        <BackHeader title="Gallery">
+          <Button isSmall title="Light or dark" variant="secondary" onPress={toggleMode} />
+        </BackHeader>
+      }
+    >
       <View style={GALLERY_STYLES.column}>
         <GallerySection title="Moods">
           {MOODS.map((mood) => (

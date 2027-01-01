@@ -6,3 +6,10 @@ export interface PersonContext {
   plans: readonly Plan[];
   today: string;
 }
+
+export type TouchKind = 'meeting' | 'birthday' | 'recent' | 'quiet' | 'new';
+
+export interface PersonTouch {
+  kind: TouchKind;
+  note: string;
+}

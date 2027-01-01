@@ -24,7 +24,7 @@ export const ScreenHeader = ({ title, date, action }: Props) => {
           {title}
         </AppText>
         {date ? (
-          <AppText variant="small" color="muted">
+          <AppText variant="small" color="muted" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
             {date}
           </AppText>
         ) : null}

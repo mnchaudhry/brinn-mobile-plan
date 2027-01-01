@@ -19,7 +19,13 @@ export const MeetScreen = ({ isInSettings = false }: Props) => {
   return (
     <KeyboardSpace style={[styles.screen, { paddingTop: paddings.top }]}>
       <ScrollView bounces={false} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-        <View style={styles.top}>{isInSettings ? <BackHeader /> : <StepProgress step={1} of={6} />}</View>
+        {isInSettings ? (
+          <BackHeader />
+        ) : (
+          <View style={styles.top}>
+            <StepProgress step={1} of={6} />
+          </View>
+        )}
         <Animated.View style={[styles.stage, stageStyle]}>
           <Animated.View style={mascotStyle}>
             <Mascot size={270} />

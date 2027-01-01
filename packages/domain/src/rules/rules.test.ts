@@ -5,8 +5,8 @@ import { evaluateAchievements } from './achievements';
 import { formatLongDay, formatRelativeDay } from './dates';
 import { getMonthGrid, getStripDays } from './days';
 import { getDayMark, getEntryTitle, getFirstDay, getNeighbourDays, getStreak } from './entries';
-import { formatBirthday, getDaysUntilBirthday, getEntriesWith, getNextBirthdayPerson, getWeeksQuiet } from './people';
-import { getActiveTasks, getDayAgenda, getNextPlan, getTasksForToday, groupPlans } from './plans';
+import { formatBirthday, getDaysUntilBirthday, getEntriesWith, getNextBirthdayPerson, getWeeksQuiet, sortByTouch } from './people';
+import { formatDue, formatReminder, getActiveTasks, getDayAgenda, getDueNote, getNextPlan, getTasksForToday, groupPlans } from './plans';
 import { searchEverything } from './search';
 import { countOf, formatDuration, formatMinutesWithPeriod, formatTime, minutesToTime, timeToMinutes } from './times';
 
@@ -142,6 +142,30 @@ describe('plans', () => {
 
     expect(getTasksForToday(tasks, TODAY).map(({ id }) => id)).toEqual(['any']);
     expect(getActiveTasks(tasks).map(({ id }) => id)).toEqual(['steps']);
+  });
+});
+
+describe('task words', () => {
+  it('says when a task is due', () => {
+    expect(formatDue(buildTask(), TODAY)).toBe('Any time');
+    expect(formatDue(buildTask({ due: TODAY, dueTime: '11:00' }), TODAY)).toBe('Today, before 11:00');
+    expect(getDueNote(buildTask({ due: TODAY, dueTime: '17:00' }), TODAY)).toBe('Before 5:00');
+    expect(getDueNote(buildTask({ due: '2027-01-22' }), TODAY)).toBe('Since Friday');
+    expect(getDueNote(buildTask({ due: '2027-01-25' }), TODAY)).toBe('Since yesterday');
+  });
+
+  it('says how a reminder works', () => {
+    expect(formatReminder({ kind: 'time', at: '10:00', repeat: 'weekly', label: '' })).toBe('At 10:00, every week');
+    expect(formatReminder({ kind: 'place', at: null, repeat: 'once', label: 'When you get to the studio' })).toBe('When you get to the studio');
+  });
+});
+
+describe('people', () => {
+  it('puts the people to think about first', () => {
+    const people = [buildPerson({ id: 'quiet' }), buildPerson({ id: 'birthday', birthday: '1966-01-30' }), buildPerson({ id: 'meeting' })];
+    const plans = [buildPlan({ time: '11:00', personIds: ['meeting'] })];
+
+    expect(sortByTouch(people, { entries: [], plans, today: TODAY }).map(({ person }) => person.id)).toEqual(['meeting', 'birthday', 'quiet']);
   });
 });
 

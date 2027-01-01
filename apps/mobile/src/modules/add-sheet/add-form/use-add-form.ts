@@ -1,7 +1,8 @@
 import { getDocumentAsync } from 'expo-document-picker';
 import { useRouter } from 'expo-router';
 import { writeEntry } from '@brinn/domain/actions/entries';
-import { formatDayMonth } from '@brinn/domain/rules/dates';
+import { createPlan } from '@brinn/domain/actions/plans';
+import { formatDayMonth, formatLongDay } from '@brinn/domain/rules/dates';
 import { useActionDeps } from '@/hooks/use-action-deps';
 import { usePickPhoto } from '@/hooks/use-pick-photo';
 import { useToday } from '@/hooks/use-today';
@@ -20,6 +21,9 @@ export const useAddForm = ({ date }: { date: string | null }) => {
   const { pickPhoto } = usePickPhoto();
   const { draft, setText, attach, detach, clearDraft, closeSheet } = useAddSheetStore();
   const day = date ?? today;
+  const isPlan = day > today;
+  const ownPage = day === today ? 'Goes on today’s page' : `Goes on the page for ${formatDayMonth(day)}`;
+  const hasText = draft.text.trim().length > 0;
 
   const addPhoto = async () => {
     const photo = await pickPhoto();
@@ -40,7 +44,7 @@ export const useAddForm = ({ date }: { date: string | null }) => {
   };
 
   const save = async () => {
-    const result = await writeEntry({ date: day, body: draft.text, attachments: [...draft.attachments] }, deps);
+    const result = isPlan ? await createPlan({ title: draft.text, date: day }, deps) : await writeEntry({ date: day, body: draft.text, attachments: [...draft.attachments] }, deps);
     if (!result.ok) return;
     smile();
     clearDraft();
@@ -50,8 +54,10 @@ export const useAddForm = ({ date }: { date: string | null }) => {
   return {
     styles,
     draft,
-    pageNote: day === today ? 'Goes on today’s page' : `Goes on the page for ${formatDayMonth(day)}`,
-    hasContent: draft.text.trim().length > 0 || draft.attachments.length > 0,
+    isPlan,
+    title: isPlan ? 'Add a plan' : 'What’s on your mind?',
+    pageNote: isPlan ? `For ${formatLongDay(day)}` : ownPage,
+    hasContent: hasText || (!isPlan && draft.attachments.length > 0),
     setText,
     detach,
     addPhoto: () => void addPhoto(),

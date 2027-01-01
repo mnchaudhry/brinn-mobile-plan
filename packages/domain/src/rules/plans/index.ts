@@ -1,7 +1,8 @@
 import { addMonths, endOfWeek, parseISO } from 'date-fns';
-import { type Plan, type Task } from '../../entities/entities.types';
-import { addDaysToKey, isoToDateKey, toDateKey } from '../dates';
-import { timeToMinutes } from '../times';
+import { type Plan, type Reminder, type Task } from '../../entities/entities.types';
+import { addDaysToKey, daysBetween, formatRelativeDay, isoToDateKey, toDateKey } from '../dates';
+import { formatTime, timeToMinutes, uncapitalise } from '../times';
+import { REPEAT_TEXT } from './plans.constants';
 import { type AgendaInput, type AgendaItem, type PlanGroups } from './plans.types';
 
 const byTime = (a: { time: string | null }, b: { time: string | null }) => (a.time ?? '').localeCompare(b.time ?? '');
@@ -14,6 +15,8 @@ export const getNextPlan = (plans: readonly Plan[], today: string, minutesNow: n
   getPlansOn(plans, today).find(({ time }) => time !== null && timeToMinutes(time) >= minutesNow) ?? null;
 
 export const getPlanNote = (plan: Plan) => (plan.confirmed ? plan.note : 'Not confirmed yet');
+
+export const isTentative = ({ confirmed, title }: Plan) => !confirmed || /^maybe\b/i.test(title);
 
 export const groupPlans = (plans: readonly Plan[], today: string): PlanGroups => {
   const weekEnd = toDateKey(endOfWeek(parseISO(today), { weekStartsOn: 1 }));
@@ -64,3 +67,31 @@ export const getActiveTasks = (tasks: readonly Task[]) =>
   tasks.filter(({ status, steps }) => status === 'active' && steps.length > 0).sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || (a.dueTime ?? '99').localeCompare(b.dueTime ?? '99'));
 
 export const getNextStep = (task: Task) => task.steps.find(({ done }) => !done) ?? null;
+
+const uncapitaliseDay = (day: string) => (day === 'Yesterday' ? uncapitalise(day) : day);
+
+export const formatDue = ({ due, dueTime }: Task, today: string) => {
+  if (due === null) return 'Any time';
+  const day = formatRelativeDay(due, today);
+  return dueTime ? `${day}, before ${formatTime(dueTime)}` : day;
+};
+
+export const getDueNote = (task: Task, today: string) => {
+  const { due, dueTime } = task;
+  if (due === today && dueTime) return `Before ${formatTime(dueTime)}`;
+  if (due !== null && due < today) return `Since ${uncapitaliseDay(formatRelativeDay(due, today))}`;
+  return formatDue(task, today);
+};
+
+export const getRelatedTask = (plan: Plan, tasks: readonly Task[]) =>
+  getActiveTasks(tasks).find(({ due, personIds }) => due === plan.date && personIds.some((id) => plan.personIds.includes(id))) ?? null;
+
+export const getUntimedPlansSoon = (plans: readonly Plan[], date: string, days: number) =>
+  sortPlans(plans).filter((plan) => plan.time === null && plan.date > date && daysBetween(date, plan.date) <= days);
+
+export const formatReminder = ({ kind, at, repeat, label }: Reminder) => `${kind === 'time' && at ? `At ${formatTime(at)}` : label}${REPEAT_TEXT[repeat]}`;
+
+export const formatAdded = (createdAt: string, today: string) => {
+  const day = formatRelativeDay(isoToDateKey(createdAt), today);
+  return day === 'Today' || day === 'Yesterday' ? day : `On ${day}`;
+};

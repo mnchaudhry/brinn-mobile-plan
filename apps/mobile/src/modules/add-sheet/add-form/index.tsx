@@ -14,14 +14,14 @@ interface Props {
 }
 
 export const AddForm = ({ date, onClose, onTalk }: Props) => {
-  const { styles, draft, pageNote, hasContent, setText, detach, addPhoto, addFile, startTask, save } = useAddForm({ date });
+  const { styles, draft, title, isPlan, pageNote, hasContent, setText, detach, addPhoto, addFile, startTask, save } = useAddForm({ date });
 
   return (
     <>
-      <SheetHeader title="What’s on your mind?" onClose={onClose} />
+      <SheetHeader title={title} onClose={onClose} />
       <View style={styles.box}>
         <TextArea label="Write something" placeholder="Write something" isBare value={draft.text} onChangeText={setText} minHeight={draft.attachments.length > 0 ? 48 : 120} style={styles.words} />
-        <AttachmentList attachments={draft.attachments} onRemove={detach} />
+        {isPlan ? null : <AttachmentList attachments={draft.attachments} onRemove={detach} />}
         {hasContent ? (
           <View style={styles.saveRow}>
             <AppText variant="note" color="muted" style={styles.pageNote}>
@@ -35,12 +35,14 @@ export const AddForm = ({ date, onClose, onTalk }: Props) => {
           </View>
         ) : null}
       </View>
-      <View style={styles.tiles}>
-        <AddTile title="Talk" icon="microphone" background="accent" color="onAccent" onPress={onTalk} />
-        <AddTile title="Photo" icon="photo" background="peach" onPress={addPhoto} />
-        <AddTile title="File" icon="clip" background="soft2" onPress={addFile} />
-        <AddTile title="Task" icon="checkTall" background="yellow" onPress={startTask} />
-      </View>
+      {isPlan ? null : (
+        <View style={styles.tiles}>
+          <AddTile title="Talk" icon="microphone" background="accent" color="onAccent" onPress={onTalk} />
+          <AddTile title="Photo" icon="photo" background="peach" onPress={addPhoto} />
+          <AddTile title="File" icon="clip" background="soft2" onPress={addFile} />
+          <AddTile title="Task" icon="checkTall" background="yellow" onPress={startTask} />
+        </View>
+      )}
     </>
   );
 };
