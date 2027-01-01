@@ -1,0 +1,182 @@
+{
+ "MiniStart.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N1. First open",
+  "w": 390,
+  "x": 0,
+  "y": 0
+ },
+ "MiniMeet.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N2. Pick your mascot",
+  "w": 390,
+  "x": 470,
+  "y": 0
+ },
+ "MiniRemind.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N3. Daily reminder",
+  "w": 390,
+  "x": 940,
+  "y": 0
+ },
+ "MiniToday.dc.html": {
+  "h": 1070,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N4. Today",
+  "w": 390,
+  "x": 0,
+  "y": 1500
+ },
+ "MiniAdd.dc.html": {
+  "h": 1070,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N5. Add, over any tab",
+  "w": 390,
+  "x": 470,
+  "y": 1500
+ },
+ "MiniPlans.dc.html": {
+  "h": 1329,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N8. Plans",
+  "w": 390,
+  "x": 1880,
+  "y": 1500
+ },
+ "MiniTask.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N9. A task",
+  "w": 390,
+  "x": 2350,
+  "y": 1500
+ },
+ "MiniGoal.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N10. New goal",
+  "w": 390,
+  "x": 2820,
+  "y": 1500
+ },
+ "MiniJournal.dc.html": {
+  "h": 1951,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N11. Journal",
+  "w": 390,
+  "x": 0,
+  "y": 3549
+ },
+ "MiniDay.dc.html": {
+  "h": 1125,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N12. A day",
+  "w": 390,
+  "x": 470,
+  "y": 3549
+ },
+ "MiniDayEmpty.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N13. An empty day",
+  "w": 390,
+  "x": 940,
+  "y": 3549
+ },
+ "MiniPeople.dc.html": {
+  "h": 999,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N14. People",
+  "w": 390,
+  "x": 1410,
+  "y": 3549
+ },
+ "MiniPerson.dc.html": {
+  "h": 1118,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N15. A person",
+  "w": 390,
+  "x": 1880,
+  "y": 3549
+ },
+ "MiniPersonNew.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N16. Add someone",
+  "w": 390,
+  "x": 2350,
+  "y": 3549
+ },
+ "MiniSearch.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N17. Search",
+  "w": 390,
+  "x": 0,
+  "y": 6220
+ },
+ "MiniProgress.dc.html": {
+  "h": 968,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N18. Achievements",
+  "w": 390,
+  "x": 470,
+  "y": 6220
+ },
+ "MiniSettings.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N19. Settings",
+  "w": 390,
+  "x": 940,
+  "y": 6220
+ },
+ "MiniBackup.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N20. Privacy and data",
+  "w": 390,
+  "x": 1410,
+  "y": 6220
+ },
+ "MiniLock.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N21. App lock",
+  "w": 390,
+  "x": 1880,
+  "y": 6220
+ },
+ "MiniLook.dc.html": {
+  "h": 780,
+  "is_interactive": true,
+  "page": "mini",
+  "title": "N22. Appearance",
+  "w": 390,
+  "x": 3290,
+  "y": 6220
+ }
+}

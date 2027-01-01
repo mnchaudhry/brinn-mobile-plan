@@ -1,0 +1,12 @@
+node_modules
+.expo
+dist
+.env*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+*.p8
+*.p12
+.DS_Store

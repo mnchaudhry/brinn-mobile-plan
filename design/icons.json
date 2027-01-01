@@ -1,0 +1,509 @@
+[
+ {
+  "id": "icon-01",
+  "inner": "<path d=\"M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z\"></path>",
+  "usedOn": [
+   "MiniRemind"
+  ]
+ },
+ {
+  "id": "icon-02",
+  "inner": "<path d=\"M18.500 14.500A7.500 7.500 0 119.500 5.500a6 6 0 009 9z\"></path>",
+  "usedOn": [
+   "MiniRemind"
+  ]
+ },
+ {
+  "id": "icon-03",
+  "inner": "<path d=\"M6 6l12 12M18 6L6 18\"></path>",
+  "usedOn": [
+   "MiniProgress",
+   "MiniRemind",
+   "MiniSearch",
+   "MiniTask"
+  ]
+ },
+ {
+  "id": "icon-04",
+  "inner": "<path d=\"M11 5a6 6 0 100 12 6 6 0 000-12zM15.500 15.500L20 20\"></path>",
+  "usedOn": [
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPlans",
+   "MiniSearch",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-05",
+  "inner": "<path d=\"M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniJournal",
+   "MiniSearch",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-06",
+  "inner": "<path d=\"M4 20h16M5 20v-7h14v7M12 13V9M12 5v.5\"></path>",
+  "usedOn": [
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-07",
+  "inner": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>",
+  "usedOn": [
+   "MiniPlans",
+   "MiniSearch",
+   "MiniTask",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-08",
+  "inner": "<path d=\"M6 4.5h12v15H6zM9.5 9h5M9.5 12.5h5\"></path>",
+  "usedOn": [
+   "MiniTask",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-09",
+  "inner": "<path d=\"M12 5v14M5 12h14\"></path>",
+  "usedOn": [
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-10",
+  "inner": "<path d=\"M4.500 10h15v9.500h-15zM4 7h16v3H4zM12 7v12.500M12 7c-4 0-4.500-3.500-2.500-3.500S12 7 12 7s.5-3.500 2.500-3.500S16 7 12 7\"></path>",
+  "usedOn": [
+   "MiniPerson",
+   "MiniSearch",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-11",
+  "inner": "<path d=\"M9 5l7 7-7 7\"></path>",
+  "usedOn": [
+   "MiniBackup",
+   "MiniDay",
+   "MiniLook",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPersonNew",
+   "MiniPlans",
+   "MiniSettings",
+   "MiniTask",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-12",
+  "inner": "<path d=\"M4 7h16v10H4zM12 9.700a2.300 2.300 0 100 4.600 2.300 2.300 0 000-4.600z\"></path>",
+  "usedOn": [
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-13",
+  "inner": "<circle cx=\"12\" cy=\"12\" r=\"4.400\" fill=\"currentColor\"></circle><path stroke-width=\"2.200\" d=\"M12 3v1.600M12 19.400V21M3 12h1.600M19.400 12H21M5.640 5.640l1.130 1.130M17.230 17.230l1.130 1.130M5.640 18.360l1.130-1.130M17.230 6.770l1.130-1.130\"></path>",
+  "usedOn": [
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-14",
+  "inner": "<rect x=\"4\" y=\"5.500\" width=\"16\" height=\"14.500\" rx=\"3.500\"></rect><path d=\"M4 10.500h16M8.500 3.500v3.500M15.500 3.500v3.500\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-15",
+  "inner": "<path d=\"M12 5.500v13M5.500 12h13\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniTask",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-16",
+  "inner": "<path d=\"M7.500 4h9A2.500 2.500 0 0119 6.500v11a2.500 2.500 0 01-2.500 2.500h-9A2.500 2.500 0 015 17.500v-11A2.500 2.500 0 017.500 4zM9 4v16M12.500 8.500h3\"></path>",
+  "usedOn": [
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniTask",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-17",
+  "inner": "<circle cx=\"9\" cy=\"8.200\" r=\"3.200\"></circle><path d=\"M3.200 19c.3-3.200 2.700-5.200 5.800-5.200s5.500 2 5.800 5.200M15.800 5.300a3 3 0 010 5.800M17.600 14.300c1.900.7 3 2.300 3.200 4.700\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPlans",
+   "MiniTask",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-18",
+  "inner": "<path d=\"M6 6l12 12M18 6L6 18\"/>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-19",
+  "inner": "<path d=\"M17.5 11l-6 6a4 4 0 01-5.700-5.700l6.500-6.500a2.700 2.700 0 013.800 3.800l-6.300 6.300a1.300 1.300 0 01-1.900-1.900l5.600-5.600\"/>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-20",
+  "inner": "<path d=\"M8 5l11 7-11 7z\"/>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-21",
+  "inner": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0014 0M12 18v3\"/>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-22",
+  "inner": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-23",
+  "inner": "<path d=\"M5 12.5l4.5 4.5L19 7\"/>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniToday"
+  ]
+ },
+ {
+  "id": "icon-24",
+  "inner": "<path d=\"M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c0-3 2.5-5 5.500-5s5.500 2 5.500 5M16 11.500a2.500 2.500 0 100-5M17.500 14.500c2 .6 3 2.200 3 4.500\"></path>",
+  "usedOn": [
+   "MiniPlans"
+  ]
+ },
+ {
+  "id": "icon-25",
+  "inner": "<path d=\"M17.500 11l-6 6a3.500 3.500 0 01-5-5l6.500-6.500a2.400 2.400 0 013.400 3.400L10 15.300a1.200 1.200 0 01-1.700-1.700l5.700-5.600\"></path>",
+  "usedOn": [
+   "MiniPlans",
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-26",
+  "inner": "<path d=\"M12 6v12M6 12h12\"></path>",
+  "usedOn": [
+   "MiniPlans"
+  ]
+ },
+ {
+  "id": "icon-27",
+  "inner": "<path d=\"M12 4a2.500 2.500 0 00-2.500 2.500v5a2.500 2.500 0 005 0v-5A2.500 2.500 0 0012 4zM6.500 11.500a5.500 5.500 0 0011 0M12 17v3\"></path>",
+  "usedOn": [
+   "MiniDayEmpty",
+   "MiniPlans",
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-28",
+  "inner": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.640 5.640l1.270 1.270M17.090 17.090l1.270 1.270M5.640 18.360l1.270-1.270M17.090 6.910l1.270-1.270\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal",
+   "MiniPeople",
+   "MiniPerson",
+   "MiniPlans",
+   "MiniTask"
+  ]
+ },
+ {
+  "id": "icon-29",
+  "inner": "<rect x=\"4\" y=\"5.500\" width=\"16\" height=\"14.500\" rx=\"3.500\" fill=\"currentColor\"></rect><path d=\"M8.500 3.500v3.500M15.500 3.500v3.500\"></path><path stroke=\"var(--sf)\" stroke-width=\"1.800\" d=\"M7.500 11h9\"></path>",
+  "usedOn": [
+   "MiniPlans",
+   "MiniTask"
+  ]
+ },
+ {
+  "id": "icon-30",
+  "inner": "<path d=\"M15 5l-7 7 7 7\"></path>",
+  "usedOn": [
+   "MiniBackup",
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniGoal",
+   "MiniLook",
+   "MiniPerson",
+   "MiniPersonNew",
+   "MiniProgress",
+   "MiniSettings",
+   "MiniTask"
+  ]
+ },
+ {
+  "id": "icon-31",
+  "inner": "<path d=\"M6.500 16.500V11a5.500 5.500 0 0111 0v5.500l1.500 1.500H5zM10.500 20h3\"></path>",
+  "usedOn": [
+   "MiniSettings",
+   "MiniTask"
+  ]
+ },
+ {
+  "id": "icon-32",
+  "inner": "<path d=\"M8.5 6.5l9 5.500-9 5.500z\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniJournal"
+  ]
+ },
+ {
+  "id": "icon-33",
+  "inner": "<path d=\"M7.500 7.500h9v9h-9z\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniJournal"
+  ]
+ },
+ {
+  "id": "icon-34",
+  "inner": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"16\" rx=\"2.500\" fill=\"currentColor\"></rect><path stroke=\"var(--sf)\" stroke-width=\"1.600\" d=\"M9 4.500v15M12.500 8.500h3\"></path>",
+  "usedOn": [
+   "MiniDay",
+   "MiniDayEmpty",
+   "MiniJournal"
+  ]
+ },
+ {
+  "id": "icon-35",
+  "inner": "<circle cx=\"5\" cy=\"12\" r=\"1.8\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.8\"></circle><circle cx=\"19\" cy=\"12\" r=\"1.8\"></circle>",
+  "usedOn": [
+   "MiniDay"
+  ]
+ },
+ {
+  "id": "icon-36",
+  "inner": "<path d=\"M5 19l1-4L16 5l3 3L9 18z\"></path>",
+  "usedOn": [
+   "MiniDayEmpty"
+  ]
+ },
+ {
+  "id": "icon-37",
+  "inner": "<path d=\"M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 10.500a3 3 0 100 6 3 3 0 000-6z\"></path>",
+  "usedOn": [
+   "MiniDayEmpty",
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-38",
+  "inner": "<circle cx=\"9\" cy=\"8.200\" r=\"3.200\" fill=\"currentColor\"></circle><path fill=\"currentColor\" d=\"M3.200 19c.3-3.200 2.700-5.200 5.800-5.200s5.500 2 5.800 5.200z\"></path><path stroke-width=\"2.200\" d=\"M16 5.400a3 3 0 010 5.600M17.800 14.500c1.800.7 2.800 2.200 3 4.300\"></path>",
+  "usedOn": [
+   "MiniPeople",
+   "MiniPerson"
+  ]
+ },
+ {
+  "id": "icon-39",
+  "inner": "<path d=\"M4.500 5.500h15v11h-8l-4 3.500v-3.500h-3z\"></path>",
+  "usedOn": [
+   "MiniPerson"
+  ]
+ },
+ {
+  "id": "icon-40",
+  "inner": "<path d=\"M7 4.500h3l1.500 4-2 1.500a10 10 0 004.500 4.500l1.500-2 4 1.500v3a2 2 0 01-2 2C11 19 5 13 5 6.500a2 2 0 012-2z\"></path>",
+  "usedOn": [
+   "MiniPerson",
+   "MiniPersonNew"
+  ]
+ },
+ {
+  "id": "icon-41",
+  "inner": "<path d=\"M5 6.500h14v13H5zM5 10.500h14M9 4v4M15 4v4\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-42",
+  "inner": "<path d=\"M12 19.500s-7-4.300-7-9.300a3.900 3.900 0 017-2.300 3.900 3.900 0 017 2.300c0 5-7 9.300-7 9.300z\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-43",
+  "inner": "<path d=\"M5 12.500l4.500 4.500L19 7.500\"></path>",
+  "usedOn": [
+   "MiniProgress",
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-44",
+  "inner": "<path d=\"M6 4h12v16H6zM10 4v16\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-45",
+  "inner": "<path d=\"M5 6h14v10h-8l-4 3.500V16H5z\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-46",
+  "inner": "<path d=\"M7 4.500h10v15H7zM10 9h4M10 12.500h4\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-47",
+  "inner": "<path d=\"M7 4h10v16l-5-4-5 4z\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-48",
+  "inner": "<path d=\"M6 4.500h11.500v15H6zM9.500 4.500v15\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-49",
+  "inner": "<path d=\"M7 4.5v15l12-7.5z\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-50",
+  "inner": "<path d=\"M6 5h4v14H6zM14 5h4v14h-4z\"></path>",
+  "usedOn": [
+   "MiniSearch"
+  ]
+ },
+ {
+  "id": "icon-51",
+  "inner": "<path d=\"M4 8h4l1.500-2.500h5L16 8h4v11H4zM12 10.500a3 3 0 100 6 3 3 0 000-6z\"></path>",
+  "usedOn": [
+   "MiniSettings"
+  ]
+ },
+ {
+  "id": "icon-52",
+  "inner": "<circle cx=\"12\" cy=\"12\" r=\"8\"></circle><path d=\"M12 4a8 8 0 010 16z\" fill=\"currentColor\"></path>",
+  "usedOn": [
+   "MiniSettings"
+  ]
+ },
+ {
+  "id": "icon-53",
+  "inner": "<circle cx=\"12\" cy=\"12\" r=\"8\"></circle><path d=\"M12 7.500V12l3 2\"></path>",
+  "usedOn": [
+   "MiniSettings"
+  ]
+ },
+ {
+  "id": "icon-54",
+  "inner": "<path d=\"M6 11h12v8.500H6zM8.500 11V8.500a3.500 3.500 0 017 0V11\"></path>",
+  "usedOn": [
+   "MiniBackup",
+   "MiniLock",
+   "MiniSettings"
+  ]
+ },
+ {
+  "id": "icon-55",
+  "inner": "<path d=\"M12 5v10M8 11.500l4 4 4-4M5 19h14\"></path>",
+  "usedOn": [
+   "MiniBackup"
+  ]
+ },
+ {
+  "id": "icon-56",
+  "inner": "<path d=\"M5 7h14M9.500 7V4.500h5V7M7 7l1 12.500h8L17 7\"></path>",
+  "usedOn": [
+   "MiniBackup"
+  ]
+ }
+]
