@@ -1,8 +1,8 @@
-import { BackHeader } from '@/components/back-header';
-import { Screen } from '@/components/screen';
+import { DayPage } from './day-page';
+import { useDayScreen } from './use-day-screen';
 
-export const DayScreen = () => (
-  <Screen hasBottomInset header={<BackHeader title="Day" />}>
-    {null}
-  </Screen>
-);
+export const DayScreen = () => {
+  const { date } = useDayScreen();
+
+  return <DayPage key={date} date={date} />;
+};

@@ -1,4 +1,4 @@
-import { addDays, differenceInCalendarDays, format, getDay, parseISO } from 'date-fns';
+import { addDays, differenceInCalendarDays, differenceInMinutes, format, getDay, parseISO, startOfDay } from 'date-fns';
 
 export const toDateKey = (date: Date) => format(date, 'yyyy-MM-dd');
 
@@ -35,3 +35,5 @@ export const formatRelativeDay = (key: string, today: string) => {
   if (distance === -1) return 'Yesterday';
   return Math.abs(distance) < 7 ? formatWeekday(key) : formatDayMonth(key);
 };
+
+export const isoToMinutes = (iso: string) => differenceInMinutes(parseISO(iso), startOfDay(parseISO(iso)));

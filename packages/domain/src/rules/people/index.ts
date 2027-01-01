@@ -62,3 +62,9 @@ export const sortByTouch = (people: readonly Person[], context: Omit<PersonConte
   people.map((person) => ({ person, touch: getPersonTouch({ ...context, person }) })).sort((a, b) => TOUCH_ORDER.indexOf(a.touch.kind) - TOUCH_ORDER.indexOf(b.touch.kind));
 
 export const getAboutLead = ({ about }: Person) => about.split(/[,.]/)[0]?.trim() ?? '';
+
+export const getShortFact = (person: Person, today: string) => {
+  const days = getDaysUntilBirthday(person, today);
+  if (days === null || days >= SOON_DAYS || !person.birthday) return getRelationName(person);
+  return days === 0 ? 'Birthday today' : `Birthday on ${formatWeekday(getNextBirthday(person.birthday, today))}`;
+};
