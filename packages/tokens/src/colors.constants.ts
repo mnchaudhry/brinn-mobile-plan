@@ -136,3 +136,5 @@ export const MASCOT_COLOR_NAMES: Readonly<Record<string, string>> = {
 export const RAINBOW_STOPS: readonly string[] = ['#F25C54', '#F2BC28', '#49A45A', '#34A49C', '#4C86E0', '#8B6FD6', '#E980A5', '#F25C54'];
 
 export const MASCOT_SHAPE_COLORS = { rocky: DEFAULT_MASCOT_COLOR, tide: '#34A49C', ember: '#E87630', bloom: '#E980A5' };
+
+export const SWITCH_KNOB = '#FFFFFF';

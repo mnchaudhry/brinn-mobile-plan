@@ -1,6 +1,6 @@
-import { type DayMark } from './entries.types';
+import { type DayMarkName } from './entries.types';
 
-export const MOOD_MARKS: Readonly<Record<string, DayMark>> = {
+export const MOOD_MARKS: Readonly<Record<string, DayMarkName>> = {
   happy: 'good',
   full: 'good',
   proud: 'good',

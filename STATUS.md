@@ -10,7 +10,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 2. Tokens and theme | Done |
 | 3. Domain package | Done |
 | 4. Data layer | Done |
-| 5. Mascot and shared components | Not started |
+| 5. Mascot and shared components | Done |
 | 6. Onboarding and tab shell | Not started |
 | 7. Add sheet | Not started |
 | 8. Today and Task | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 5: Mascot and shared components.
+Step 6: Onboarding and tab shell.
 
 ## Checks
 
@@ -32,6 +32,10 @@ Step 5: Mascot and shared components.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
+
+| Android emulator, Expo Go 54 | Gallery checked by eye: moods, shapes, colours, outfits, icons, controls |
+
+The gallery is at `/gallery` and exists in development builds only.
 
 ## Not checked
 
@@ -53,6 +57,11 @@ The boards draw a few things the field list in section 5 has no place for. These
 - `restoreEntry` action: the delete sheet on a day draws an Undo button.
 
 `exportData` leaves out the words of locked pages unless it is called with `includeLocked`.
+
+## Choices made while building
+
+- The sample voice note has no sound file, so its play button runs for six seconds without audio. Notes recorded in the app play for real.
+- Icons, outfits and pictures are generated from the boards as plain path data and drawn by one component.
 
 ## Questions for the owner
 

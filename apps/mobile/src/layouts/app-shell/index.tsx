@@ -1,17 +1,22 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ThemeProvider } from '@/providers/theme-provider';
 import { useAppShell } from './use-app-shell';
 
 export const AppShell = () => {
-  const { isLoaded, mode, color } = useAppShell();
+  const { isLoaded, mode, color, isDark, followTouch } = useAppShell();
 
-  if (!isLoaded) return null;
-
-  return (
+  return isLoaded ? (
     <ThemeProvider mode={mode} color={color}>
-      <StatusBar style={mode === 'auto' ? 'auto' : mode === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false }} />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <GestureHandlerRootView style={{ flex: 1 }} onTouchStart={followTouch} onTouchMove={followTouch}>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Protected guard={__DEV__}>
+            <Stack.Screen name="gallery" />
+          </Stack.Protected>
+        </Stack>
+      </GestureHandlerRootView>
     </ThemeProvider>
-  );
+  ) : null;
 };
