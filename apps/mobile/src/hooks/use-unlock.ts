@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { authenticate } from '@/lib/authenticate';
+import { PASSCODE_NAME } from '@/lib/authenticate/authenticate.constants';
 import { type AuthOutcome } from '@/lib/authenticate/authenticate.types';
 import { getUnlockName } from '@/lib/authenticate/get-unlock-name';
 
@@ -24,5 +25,5 @@ export const useUnlock = ({ reason, onUnlock }: { reason: string; onUnlock: () =
     void getUnlockName().then(setName);
   }, []);
 
-  return { buttonText: isChecking ? 'Checking it’s you' : `Unlock with ${name}`, message, unlock: () => void unlock() };
+  return { hasPasscodeChoice: name !== PASSCODE_NAME, buttonText: isChecking ? 'Checking it’s you' : `Unlock with ${name}`, message, unlock: () => void unlock() };
 };

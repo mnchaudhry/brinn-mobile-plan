@@ -16,3 +16,8 @@ export const getWeekDays = (today: string) => {
   const monday = toDateKey(startOfWeek(parseISO(today), { weekStartsOn: 1 }));
   return listDays(monday, addDaysToKey(monday, 6));
 };
+
+export const getSundayWeek = (today: string) => {
+  const sunday = toDateKey(startOfWeek(parseISO(today)));
+  return listDays(sunday, addDaysToKey(sunday, 6));
+};
