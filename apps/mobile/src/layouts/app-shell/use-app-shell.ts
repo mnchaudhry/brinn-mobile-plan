@@ -1,11 +1,16 @@
-import { useSettings } from '@/hooks/use-settings';
+import { type GestureResponderEvent, useColorScheme } from 'react-native';
+import { useLook } from '@/hooks/use-look';
+import { lookAt } from '@/lib/gaze';
 import { useDataStore } from '@/stores/data-store';
-import { useLookStore } from '@/stores/look-store';
 
 export const useAppShell = () => {
   const isLoaded = useDataStore((state) => state.isLoaded);
-  const preview = useLookStore((state) => state.preview);
-  const { settings, mascotColor } = useSettings();
+  const mode = useDataStore((state) => state.settings.themeMode);
+  const { color } = useLook();
+  const systemScheme = useColorScheme();
+  const isDark = mode === 'auto' ? systemScheme === 'dark' : mode === 'dark';
 
-  return { isLoaded, mode: settings.themeMode, color: preview?.color ?? mascotColor };
+  const followTouch = ({ nativeEvent }: GestureResponderEvent) => lookAt(nativeEvent.pageX, nativeEvent.pageY);
+
+  return { isLoaded, mode, color, isDark, followTouch };
 };

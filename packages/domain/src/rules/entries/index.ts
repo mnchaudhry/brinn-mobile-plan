@@ -1,13 +1,13 @@
 import { type Entry } from '../../entities/entities.types';
 import { addDaysToKey, isoToDateKey } from '../dates';
 import { MOOD_MARKS, TITLE_LENGTH } from './entries.constants';
-import { type DayMark, type NeighbourDays } from './entries.types';
+import { type DayMarkName, type NeighbourDays } from './entries.types';
 
 export const isWritten = (entry: Entry) => entry.body.length > 0 || entry.moods.length > 0 || entry.attachments.length > 0;
 
 export const sortNewestFirst = (entries: readonly Entry[]) => [...entries].sort((a, b) => b.date.localeCompare(a.date));
 
-export const getDayMark = (entry: Entry): DayMark | null => entry.moods.map((mood) => MOOD_MARKS[mood.toLowerCase()]).find((mark) => mark !== undefined) ?? null;
+export const getDayMark = (entry: Entry): DayMarkName | null => entry.moods.map((mood) => MOOD_MARKS[mood.toLowerCase()]).find((mark) => mark !== undefined) ?? null;
 
 export const getEntryPhoto = (entry: Entry) => entry.attachments.find(({ kind }) => kind === 'photo') ?? null;
 
