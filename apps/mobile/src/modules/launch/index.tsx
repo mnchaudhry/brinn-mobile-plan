@@ -1,13 +1,8 @@
-import { Text, View } from 'react-native';
-import { useStyles } from '@/theme/use-styles';
-import { createLaunchStyles } from './launch.styles';
+import { Redirect } from 'expo-router';
+import { useSettings } from '@/hooks/use-settings';
 
 export const LaunchScreen = () => {
-  const { styles } = useStyles(createLaunchStyles);
+  const { settings } = useSettings();
 
-  return (
-    <View style={styles.screen}>
-      <Text style={styles.name}>Brinn</Text>
-    </View>
-  );
+  return <Redirect href={settings.onboardedAt ? '/today' : '/start'} />;
 };

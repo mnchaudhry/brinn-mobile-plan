@@ -9,3 +9,7 @@ export const WORDMARK_LETTERS: readonly string[] = [
 ];
 
 export const WORDMARK_DOT = 'M359.5,119.76c.65,8.48-4.77,15.35-12.98,16.54-5.1.74-10.33-.24-14.15-4-5.76-5.68-5.78-15.48,0-21.19,4.2-4.15,10.2-5.45,15.78-4.31,6.42,1.31,10.83,6.31,11.34,12.96Z';
+
+export const WORDMARK_SIZE = { width: 192, height: 60 };
+
+export const WORDMARK_UNIT = WORDMARK_SIZE.width / 416.25;

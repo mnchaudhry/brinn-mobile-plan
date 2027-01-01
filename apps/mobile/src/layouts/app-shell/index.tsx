@@ -12,6 +12,7 @@ export const AppShell = () => {
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <GestureHandlerRootView style={{ flex: 1 }} onTouchStart={followTouch} onTouchMove={followTouch}>
         <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="index" />
           <Stack.Protected guard={__DEV__}>
             <Stack.Screen name="gallery" />
           </Stack.Protected>

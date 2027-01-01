@@ -6,11 +6,12 @@ import { SHEET_HEADER_STYLES } from './sheet-header.constants';
 interface Props {
   title: string;
   onClose: () => void;
+  isPlain?: boolean;
 }
 
-export const SheetHeader = ({ title, onClose }: Props) => (
+export const SheetHeader = ({ title, onClose, isPlain = false }: Props) => (
   <View style={SHEET_HEADER_STYLES.row}>
-    <AppText variant="titleSmall" isHeading style={SHEET_HEADER_STYLES.title}>
+    <AppText variant={isPlain ? 'section' : 'titleSmall'} isHeading style={SHEET_HEADER_STYLES.title}>
       {title}
     </AppText>
     <IconButton icon="close" iconSize={20} label="Close" onPress={onClose} />
