@@ -14,6 +14,7 @@ added: unknown
 ## Features
 - `page.tsx` thin → renders `features/[feature]/index.tsx`. No logic.
 - Feature root: `index.tsx` + optional `*.types.ts` / `use-*.ts` / `*.constants.ts` / `*.utils.ts`.
+- Styles of the mobile app live in `*.styles.ts`, a suffix this project adds to the playbook's list.
 - One folder per UI piece, own `index.tsx`. No `_components/` dump.
 - Child used by one parent → nests under it.
 - One hook per component: `use-[component].ts` holds all logic; `index.tsx` is render-only.

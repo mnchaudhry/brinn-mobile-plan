@@ -10,3 +10,9 @@ GoogleService-Info.plist
 *.p8
 *.p12
 .DS_Store
+expo-env.d.ts
+coverage
+.impeccable
+.claude
+ios
+android

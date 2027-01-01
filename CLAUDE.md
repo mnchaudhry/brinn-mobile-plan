@@ -10,14 +10,14 @@ Read this file, then all of `PLAN.md`, before writing code. Where they differ, t
 | `brinn/.claude/rules/` | `docs/brinn-rules/` |
 | `brinn/.project/guides/` | `docs/guides/` |
 | autocaption `eslint.config.mjs` and `tooling/eslint/rules/web/` | `docs/lint-reference/web.eslint.config.mjs` and `docs/lint-reference/tooling-eslint/rules/web/` |
-| existing `apps/mobile` identity, icons, splash, `eas.json`, `eslint-local-rules` | `old-mobile/` |
+| existing `apps/mobile` identity, icons, splash, `eas.json` | `apps/mobile/` (copied in step 1, `old-mobile/` is gone) |
 | `~/playbook/INDEX.md`, `brinn/CLAUDE.md`, `brinn/.project/README.md`, autocaption `src` | Not available. Do not go looking for them |
 
 ## Changes to the plan
 
 - **Layout:** this repo's root stands in for `brinn-client/`. Create a pnpm workspace here with `apps/mobile`, `packages/domain` and `packages/tokens`, so those folders can later be copied into `brinn-client` unchanged.
-- **Old app:** there is nothing to delete. Copy what section 12 step 1 keeps out of `old-mobile/`, and remove `old-mobile/` once it is used up.
-- **Git (replaces section 2):** the base branch is `main`, not `dev`. One branch and one PR per step of section 12. Ignore the worktree, `dev` sync and mirror notes. You may merge your own PR here once typecheck, lint and tests pass. If you cannot merge, stack the next branch on the previous one and keep going.
+- **Old app:** there is nothing to delete. What section 12 step 1 keeps is already in `apps/mobile/`.
+- **Git (replaces section 2):** the base branch is `dev`, created from `main`. One branch and one PR per step of section 12, always into `dev`. Never merge `dev` into `main` and never push to `main`: the owner does that. Ignore the worktree, `dev` sync and mirror notes. You may merge your own step PR into `dev` once typecheck, lint and tests pass. If a step is blocked, record it in `STATUS.md` and go on to the next one that can be done.
 - **Identity:** keep `com.brinn.mobile` and the EAS project id as they are. `google-services.json` is left out on purpose; local notifications do not need it. Never run an EAS build or submit.
 - **Types:** a component's own `Props` may stay in its `index.tsx`, as the plan says, despite `docs/brinn-rules/no-local-types.md`.
 - **Web-only rules** in `docs/` (Next.js, Tailwind, `cn`, server components, `features/` folders) do not apply. Use the plan's `modules/` layout.
