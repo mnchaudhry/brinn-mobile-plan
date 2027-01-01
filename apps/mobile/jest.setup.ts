@@ -37,3 +37,4 @@ jest.mock('expo-contacts', () => ({
   requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
   presentContactPickerAsync: jest.fn(async () => ({ name: 'Sara Khan', phoneNumbers: [{ number: '+44 7700 900105' }], birthday: { day: 29, month: 1 } })),
 }));
+jest.mock('@/lib/export-file', () => ({ shareExport: jest.fn(async () => true), deleteExport: jest.fn() }));

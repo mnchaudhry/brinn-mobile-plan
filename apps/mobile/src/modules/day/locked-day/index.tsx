@@ -11,7 +11,7 @@ interface Props {
 }
 
 export const LockedDay = ({ date, onUnlock }: Props) => {
-  const { styles, day, buttonText, message, unlock } = useLockedDay({ date, onUnlock });
+  const { styles, day, hasPasscodeChoice, buttonText, message, unlock } = useLockedDay({ date, onUnlock });
 
   return (
     <View>
@@ -28,9 +28,11 @@ export const LockedDay = ({ date, onUnlock }: Props) => {
           {buttonText}
         </AppText>
       </PressableScale>
-      <View style={styles.passcode}>
-        <TextLink title="Use my passcode" isUnderlined onPress={unlock} />
-      </View>
+      {hasPasscodeChoice ? (
+        <View style={styles.passcode}>
+          <TextLink title="Use my passcode" isUnderlined onPress={unlock} />
+        </View>
+      ) : null}
       {message ? (
         <AppText variant="note" color="muted" accessibilityLiveRegion="polite" style={styles.message}>
           {message}

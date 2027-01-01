@@ -12,11 +12,11 @@ interface Props {
 }
 
 export const DayMenu = ({ isLocked, onClose, onEdit, onLock, onDelete }: Props) => {
-  const { styles, menuStyle } = useDayMenu();
+  const { isVisible, styles, menuStyle } = useDayMenu();
   const lockTitle = isLocked ? 'Remove the lock' : 'Lock this page';
 
   return (
-    <Modal visible transparent statusBarTranslucent navigationBarTranslucent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={isVisible} transparent statusBarTranslucent navigationBarTranslucent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close the menu" onPress={onClose} style={styles.fill} />
       <View style={menuStyle}>
         <PressableScale role="menuitem" label="Edit this page" onPress={onEdit} style={styles.item}>

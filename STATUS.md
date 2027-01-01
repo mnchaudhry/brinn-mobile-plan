@@ -18,12 +18,12 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 10. Journal and Day | Done |
 | 11. People, Person, Person new | Done |
 | 12. Search | Done |
-| 13. Achievements, Settings, Appearance, Privacy, Lock | Not started |
+| 13. Achievements, Settings, Appearance, Privacy, Lock | Done |
 | 14. Polish and test pass | Not started |
 
 ## Next
 
-Step 13: Achievements, Settings, Appearance, Privacy, Lock.
+Step 14: Polish and test pass.
 
 ## Checks
 
@@ -32,7 +32,7 @@ Step 13: Achievements, Settings, Appearance, Privacy, Lock.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | Search: empty, results, filters, no result, and Back from a result. People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | Settings, Achievements, Appearance, Privacy and data, Lock|Looks match the boards. Lock turned on with a PIN, cold start locked, Back and links do not get past it, 30 seconds away stays open, a minute away locks. Download opens the share sheet. Delete everything lands on the first screen with default settings. Developer menu reset and empty Search: empty, results, filters, no result, and Back from a result. People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -85,6 +85,11 @@ The boards draw a few things the field list in section 5 has no place for. These
 - A recent search is kept when a result is opened or Search is pressed, up to six, for as long as the app runs. They go when the data is cleared.
 - Search: the Gift ideas tile opens the first person with gift ideas, Photos the newest day with a photo, and a goal opens Plans, because none of those has its own screen.
 - Search circles show people in the order they were added; the board puts Mum before Bilal.
+- "Thought of you" and "All set" show the progress stored with the sample data. This phase has nothing that works them out again.
+- The download is one JSON file. Photos, files and voice notes are named in it but are not inside it.
+- The lock row is hidden, and the lock opens by itself, on a phone with no passcode, because nothing could open it again. Turning the lock off does not ask first. The app switcher preview is not hidden while Brinn is locked.
+- The lock screen and a locked page show "Use my passcode" only when the phone also has a face or a fingerprint.
+- Achievement pictures use square crops, because react-native-svg on Android moves a picture whose view box is not square and does not start at zero.
 
 ## Questions for the owner
 
@@ -96,6 +101,7 @@ The boards draw a few things the field list in section 5 has no place for. These
 6. "All goals" and the goal cards open the new goal form, as drawn. Do you want a list of goals, and a way to check in on one?
 7. The Journal calendar has no way to an earlier month. Should it?
 8. A phone number and a birthday can only come from a contact: the form has no field for them, and what you type in "Anything I should know?" is kept as written. Is that enough?
+9. Locked pages in the download: it asks for the phone lock and includes them. If the check fails it leaves their words out and says so. Is that right?
 
 ## Copy written here, not taken from a board
 
@@ -127,3 +133,12 @@ The boards draw a few things the field list in section 5 has no place for. These
 | Person not found | I don’t know this person yet. / See your people |
 | Editing a person | The Person new form, with "Save" |
 | Contacts refused | I can’t see your contacts. A name still works |
+| Achievements, streak card with the scarf earned | {name} has the scarf. A note, a photo or a mood keeps it going. |
+| Achievements, no streak | No days in a row yet |
+| Achievements, no progress to show | Not yet |
+| Settings, edit sheet | About you, Name, Email, Save |
+| Settings, no name yet | Your name |
+| Settings, developer menu (not in release builds) | For development, Reset to sample data, Empty data, Replay onboarding, Skip onboarding |
+| Privacy, lock row | Lock with Touch ID / your fingerprint / your face / your passcode, after what the phone has |
+| Privacy, download | Getting it ready. I’ll tell you when it’s done / Your copy is ready / Your copy is ready, without the words on your locked pages / That didn’t work. Try again |
+| Privacy, delete confirm | Delete everything? Your pages, plans, people, photos and settings go for good. This can’t be undone. Delete everything / Keep it all |

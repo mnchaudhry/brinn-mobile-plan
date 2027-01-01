@@ -52,7 +52,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M544 192h74a74 74 0 0 1 74 74v52a74 74 0 0 1 -74 74h-74a74 74 0 0 1 -74 -74v-52a74 74 0 0 1 74 -74z', fill: '#0C0E0D' },
       { d: 'M262 300l64-60M518 296l64-60', fill: '#000000', stroke: '#6D6D69', strokeWidth: 22, isRound: true },
     ],
-    crop: '200 160 500 270',
+    crop: '200 45 500 500',
   },
   'thought-of-you': {
     slot: 'ear',
@@ -73,7 +73,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M383 6l172-10 32 62-236 14z', fill: '#F2B84B' },
       { d: 'M432 -170a38 38 0 1 0 76 0a38 38 0 1 0 -76 0z', fill: '#E4577E' },
     ],
-    crop: '300 -210 340 350',
+    crop: '295 -210 350 350',
   },
   'true-to-your-word': {
     slot: 'neck',
@@ -83,7 +83,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M600 690a60 60 0 1 0 120 0a60 60 0 1 0 -120 0z', fill: '#F8D282' },
       { d: 'M632 692l20 22 40-46', stroke: '#0C0E0D', strokeWidth: 16, isRound: true },
     ],
-    crop: '540 480 240 340',
+    crop: '490 480 340 340',
   },
   'second-nature': {
     slot: 'hat',
@@ -92,7 +92,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M240 150Q470 50 702 150L716 214Q470 116 224 214z', fill: '#7FB0CC' },
       { d: 'M424 -74a46 46 0 1 0 92 0a46 46 0 1 0 -92 0z', fill: '#F4F3EE' },
     ],
-    crop: '220 -130 500 330',
+    crop: '220 -215 500 500',
   },
   'old-friends': {
     slot: 'hat',
@@ -102,7 +102,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M364 52a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z', fill: '#F4F3EE' },
       { d: 'M548 52a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z', fill: '#F4F3EE' },
     ],
-    crop: '290 -110 360 240',
+    crop: '290 -170 360 360',
   },
 };
 

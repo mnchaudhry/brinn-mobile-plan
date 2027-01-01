@@ -4,3 +4,5 @@ import { DEMO_MOMENT } from './clock.constants';
 export const demoClock: Clock = { now: () => new Date(DEMO_MOMENT) };
 
 export const getElapsedMs = () => performance.now();
+
+export const getWallMs = () => Date.now();

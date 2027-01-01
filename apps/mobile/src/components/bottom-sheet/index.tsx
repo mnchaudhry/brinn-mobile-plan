@@ -14,10 +14,10 @@ interface Props {
 }
 
 export const BottomSheet = ({ label, isOpen, onClose, children }: Props) => {
-  const { styles, slideStyle, contentStyle, followTouch } = useBottomSheet({ isOpen });
+  const { isVisible, styles, slideStyle, contentStyle, followTouch } = useBottomSheet({ isOpen });
 
   return (
-    <Modal visible={isOpen} transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onClose}>
+    <Modal visible={isVisible} transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onClose}>
       <GestureHandlerRootView style={styles.fill} onTouchStart={followTouch} onTouchMove={followTouch}>
         <KeyboardSpace style={styles.fill}>
           <Animated.View entering={FadeIn.duration(SHEET_ENTER_MS)} style={styles.shade}>
