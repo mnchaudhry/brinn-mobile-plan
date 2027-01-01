@@ -2,6 +2,8 @@ import { addDays, differenceInCalendarDays, format, getDay, parseISO } from 'dat
 
 export const toDateKey = (date: Date) => format(date, 'yyyy-MM-dd');
 
+export const isoToDateKey = (iso: string) => toDateKey(parseISO(iso));
+
 export const addDaysToKey = (key: string, days: number) => toDateKey(addDays(parseISO(key), days));
 
 export const daysBetween = (from: string, to: string) => differenceInCalendarDays(parseISO(to), parseISO(from));

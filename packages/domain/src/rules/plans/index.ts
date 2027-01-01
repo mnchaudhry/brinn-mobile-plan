@@ -1,6 +1,6 @@
 import { addMonths, endOfWeek, parseISO } from 'date-fns';
 import { type Plan, type Task } from '../../entities/entities.types';
-import { addDaysToKey, toDateKey } from '../dates';
+import { addDaysToKey, isoToDateKey, toDateKey } from '../dates';
 import { timeToMinutes } from '../times';
 import { type AgendaInput, type AgendaItem, type PlanGroups } from './plans.types';
 
@@ -54,10 +54,11 @@ export const getDayAgenda = ({ date, plans, people }: AgendaInput): AgendaItem[]
   return [...gifts, ...birthdays, ...planned].sort(byTime);
 };
 
-export const getTasksForToday = (tasks: readonly Task[], today: string) =>
-  tasks.filter(({ status, steps, due }) => (status === 'active' || status === 'done') && steps.length === 0 && (due === null || due <= today));
+const isOpenToday = ({ status, updatedAt }: Task, today: string) => status === 'active' || (status === 'done' && isoToDateKey(updatedAt) === today);
 
-export const getSmallThings = (tasks: readonly Task[]) => tasks.filter(({ status, steps, due }) => (status === 'active' || status === 'done') && steps.length === 0 && due === null);
+export const getTasksForToday = (tasks: readonly Task[], today: string) => tasks.filter((task) => isOpenToday(task, today) && task.steps.length === 0 && (task.due === null || task.due <= today));
+
+export const getSmallThings = (tasks: readonly Task[], today: string) => tasks.filter((task) => isOpenToday(task, today) && task.steps.length === 0 && task.due === null);
 
 export const getActiveTasks = (tasks: readonly Task[]) =>
   tasks.filter(({ status, steps }) => status === 'active' && steps.length > 0).sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || (a.dueTime ?? '99').localeCompare(b.dueTime ?? '99'));

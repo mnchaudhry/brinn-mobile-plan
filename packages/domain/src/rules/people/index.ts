@@ -1,5 +1,5 @@
 import { type Entry, type Person } from '../../entities/entities.types';
-import { daysBetween, formatDayMonth, formatWeekday } from '../dates';
+import { daysBetween, formatDayMonth, formatWeekday, isoToDateKey } from '../dates';
 import { sortNewestFirst } from '../entries';
 import { GROUP_NAMES } from './people.constants';
 import { type PersonContext } from './people.types';
@@ -29,7 +29,7 @@ export const getLastContact = ({ person, entries, plans, today }: PersonContext)
     ...entries.filter(({ personIds }) => personIds.includes(person.id)).map(({ date }) => date),
     ...plans.filter(({ personIds, date }) => personIds.includes(person.id) && date <= today).map(({ date }) => date),
   ];
-  return dates.sort().at(-1) ?? person.createdAt.slice(0, 10);
+  return dates.sort().at(-1) ?? isoToDateKey(person.createdAt);
 };
 
 export const getWeeksQuiet = (context: PersonContext) => Math.max(0, Math.floor(daysBetween(getLastContact(context), context.today) / 7));
