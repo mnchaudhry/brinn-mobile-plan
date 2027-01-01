@@ -6,7 +6,7 @@ import { formatLongDay, formatRelativeDay } from './dates';
 import { getMonthGrid, getStripDays } from './days';
 import { getDayMark, getEntryTitle, getFirstDay, getNeighbourDays, getStreak } from './entries';
 import { formatBirthday, getDaysUntilBirthday, getEntriesWith, getNextBirthdayPerson, getWeeksQuiet, sortByTouch } from './people';
-import { formatDue, formatReminder, getActiveTasks, getDayAgenda, getDueNote, getNextPlan, getTasksForToday, groupPlans } from './plans';
+import { formatAddedMonth, formatDue, formatReminder, getActiveTasks, getDayAgenda, getDueNote, getNextPlan, getTasksForToday, groupPlans } from './plans';
 import { searchEverything } from './search';
 import { countOf, formatDuration, formatMinutesWithPeriod, formatTime, minutesToTime, timeToMinutes } from './times';
 
@@ -152,6 +152,11 @@ describe('task words', () => {
     expect(getDueNote(buildTask({ due: TODAY, dueTime: '17:00' }), TODAY)).toBe('Before 5:00');
     expect(getDueNote(buildTask({ due: '2027-01-22' }), TODAY)).toBe('Since Friday');
     expect(getDueNote(buildTask({ due: '2027-01-25' }), TODAY)).toBe('Since yesterday');
+  });
+
+  it('says when a task was added', () => {
+    expect(formatAddedMonth('2026-12-12T09:00:00', TODAY)).toBe('Added in December');
+    expect(formatAddedMonth('2027-01-22T09:00:00', TODAY)).toBe('Added on Friday');
   });
 
   it('says how a reminder works', () => {
