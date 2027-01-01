@@ -1,6 +1,6 @@
 import { addMonths, endOfWeek, parseISO } from 'date-fns';
 import { type Plan, type Reminder, type Task } from '../../entities/entities.types';
-import { addDaysToKey, daysBetween, formatRelativeDay, isoToDateKey, toDateKey } from '../dates';
+import { addDaysToKey, daysBetween, formatRelativeDay, formatMonth, isoToDateKey, toDateKey } from '../dates';
 import { formatTime, timeToMinutes, uncapitalise } from '../times';
 import { REPEAT_TEXT } from './plans.constants';
 import { type AgendaInput, type AgendaItem, type PlanGroups } from './plans.types';
@@ -61,7 +61,7 @@ const isOpenToday = ({ status, updatedAt }: Task, today: string) => status === '
 
 export const getTasksForToday = (tasks: readonly Task[], today: string) => tasks.filter((task) => isOpenToday(task, today) && task.steps.length === 0 && (task.due === null || task.due <= today));
 
-export const getSmallThings = (tasks: readonly Task[], today: string) => tasks.filter((task) => isOpenToday(task, today) && task.steps.length === 0 && task.due === null);
+export const getSmallThings = (tasks: readonly Task[], today: string) => tasks.filter((task) => isOpenToday(task, today) && task.steps.length === 0 && (task.due === null || task.due > today));
 
 export const getActiveTasks = (tasks: readonly Task[]) =>
   tasks.filter(({ status, steps }) => status === 'active' && steps.length > 0).sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || (a.dueTime ?? '99').localeCompare(b.dueTime ?? '99'));
@@ -94,4 +94,9 @@ export const formatReminder = ({ kind, at, repeat, label }: Reminder) => `${kind
 export const formatAdded = (createdAt: string, today: string) => {
   const day = formatRelativeDay(isoToDateKey(createdAt), today);
   return day === 'Today' || day === 'Yesterday' ? day : `On ${day}`;
+};
+
+export const formatAddedMonth = (createdAt: string, today: string) => {
+  const day = isoToDateKey(createdAt);
+  return day.slice(0, 7) === today.slice(0, 7) ? `Added ${uncapitalise(formatAdded(createdAt, today))}` : `Added in ${formatMonth(day)}`;
 };

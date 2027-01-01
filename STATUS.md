@@ -14,7 +14,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 6. Onboarding and tab shell | Done |
 | 7. Add sheet | Done |
 | 8. Today and Task | Done |
-| 9. Plans and Goal | Not started |
+| 9. Plans and Goal | Done |
 | 10. Journal and Day | Not started |
 | 11. People, Person, Person new | Not started |
 | 12. Search | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 9: Plans and Goal.
+Step 10: Journal and Day.
 
 ## Checks
 
@@ -32,7 +32,7 @@ Step 9: Plans and Goal.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -69,6 +69,9 @@ The boards draw a few things the field list in section 5 has no place for. These
 - The task sheet draws a reminder time but no way to change it. Two small arrows move it by fifteen minutes. Place and After are text you can edit.
 - Task reminders are saved and shown, but no phone notification is scheduled for them.
 - The birthday row says "Wish Mum happy birthday"; the board says "Wish her", which would need to know a pronoun.
+- Small things also lists tasks for later days that have no steps, so a task made for tomorrow can be found. Tasks for today without steps are on Today, as drawn.
+- "Maybe a run" has one note in the data ("Your fifth since the 14th", from Today). Plans draws "After work", and "Reminder on" for the rent where Today says "A reminder".
+- A plan opens its task, else its person, else its day. The board sends "Maybe a run" to the goal form.
 
 ## Questions for the owner
 
@@ -77,6 +80,7 @@ The boards draw a few things the field list in section 5 has no place for. These
 3. Should sample data stay in the first store build, or must it start empty?
 4. The new task form is not drawn (section 15). It was built as the title field plus the "Change this" controls. Is it right?
 5. Should a task reminder at a time send a phone notification? The plan only describes the daily ones.
+6. "All goals" and the goal cards open the new goal form, as drawn. Do you want a list of goals, and a way to check in on one?
 
 ## Copy written here, not taken from a board
 
@@ -94,3 +98,7 @@ The boards draw a few things the field list in section 5 has no place for. These
 | Task already done | Not done yet |
 | Task that no longer exists | This task isn’t here any more. / See your plans |
 | Empty Today | Nothing for today yet. / Add something |
+| No goals | No goals yet. / Add a goal |
+| Goal with no check-ins | Not started yet |
+| All steps of a task ticked | All steps done |
+| Plans in this month but after this week | Later this month |
