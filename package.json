@@ -1,0 +1,21 @@
+{
+  "name": "brinn-mobile-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:mobile": "pnpm --filter @brinn/mobile dev",
+    "typecheck:mobile": "pnpm --filter @brinn/tokens --filter @brinn/domain --filter @brinn/mobile typecheck",
+    "lint:mobile": "eslint apps/mobile packages --max-warnings=0",
+    "test:mobile": "pnpm --filter @brinn/tokens --filter @brinn/domain --filter @brinn/mobile test",
+    "check:mobile": "pnpm typecheck:mobile && pnpm lint:mobile && pnpm test:mobile"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^4.0.0"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "expo": {
+    "name": "brinn-mobile",
+    "slug": "brinn-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/android-icon.png",
+    "scheme": "brinnmobile",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.brinn.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#878C45",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.WRITE_CONTACTS",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon.png",
+          "color": "#C67139",
+          "sounds": [],
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/android-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#878C45",
+          "dark": {
+            "image": "./assets/images/android-icon.png",
+            "imageWidth": 200,
+            "backgroundColor": "#878C45"
+          }
+        }
+      ],
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Brinn uses the microphone when you record a voice note."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Brinn opens your photos when you add one to a page or your profile.",
+          "cameraPermission": false,
+          "microphonePermission": "Brinn uses the microphone when you record a voice note."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Brinn opens your contacts when you choose to add someone from them."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Brinn uses Face ID to open the app and your locked pages."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "877992cf-e85f-4689-8b76-48e35cb15a38"
+      }
+    },
+    "owner": "naumanch"
+  }
+}

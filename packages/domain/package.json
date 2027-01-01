@@ -1,0 +1,9 @@
+{
+  "name": "@brinn/domain",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./*": "./src/*.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "date-fns": "^4.1.0", "zod": "^4.4.3" }
+}
