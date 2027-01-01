@@ -17,13 +17,13 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 9. Plans and Goal | Done |
 | 10. Journal and Day | Done |
 | 11. People, Person, Person new | Done |
-| 12. Search | Not started |
+| 12. Search | Done |
 | 13. Achievements, Settings, Appearance, Privacy, Lock | Not started |
 | 14. Polish and test pass | Not started |
 
 ## Next
 
-Step 12: Search.
+Step 13: Achievements, Settings, Appearance, Privacy, Lock.
 
 ## Checks
 
@@ -32,7 +32,7 @@ Step 12: Search.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | Search: empty, results, filters, no result, and Back from a result. People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -81,6 +81,10 @@ The boards draw a few things the field list in section 5 has no place for. These
 - Add someone: the plus (or Return with nothing typed) opens the empty form; typing a name and Add adds them at once.
 - Message and Call are hidden for a person with no phone number.
 - A gift idea opens the newest day that mentions it. If no day does, the row has no arrow.
+- Search has no questions, chats, reports or locked items to look through in this phase, so those parts of the prototype are left out.
+- A recent search is kept when a result is opened or Search is pressed, up to six, for as long as the app runs. They go when the data is cleared.
+- Search: the Gift ideas tile opens the first person with gift ideas, Photos the newest day with a photo, and a goal opens Plans, because none of those has its own screen.
+- Search circles show people in the order they were added; the board puts Mum before Bilal.
 
 ## Questions for the owner
 
