@@ -8,7 +8,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 |---|---|
 | 1. Clear and scaffold | Done |
 | 2. Tokens and theme | Done |
-| 3. Domain package | Not started |
+| 3. Domain package | Done |
 | 4. Data layer | Not started |
 | 5. Mascot and shared components | Not started |
 | 6. Onboarding and tab shell | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 3: Domain package.
+Step 4: Data layer.
 
 ## Checks
 
@@ -42,6 +42,17 @@ Step 3: Domain package.
 
 - The Android manifest no longer asks for the camera, writing contacts or drawing over other apps. Photos come from the system picker.
 - `google-services.json` was already absent from `app.json`.
+
+## Additions to the plan's entities
+
+The boards draw a few things the field list in section 5 has no place for. These fields were added so they come from data and not from screen code:
+
+- `Goal.unit`: "run" or "night", for "Four runs" and "Three nights".
+- `Person.highlight` and `Person.lately`: the short line on a person's card ("Likes cake after good news") and on their row ("Had you over on Sunday"). Screens fall back to facts when they are empty.
+- `Settings.avatarUri`: the picture chosen in Settings.
+- `restoreEntry` action: the delete sheet on a day draws an Undo button.
+
+`exportData` leaves out the words of locked pages unless it is called with `includeLocked`.
 
 ## Questions for the owner
 
