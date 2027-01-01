@@ -4,7 +4,7 @@ import { formatBirthday, getDaysUntilBirthday, getRelationName } from '../people
 import { getPlanNote, sortPlans } from '../plans';
 import { countOf, formatTime } from '../times';
 import { LEAD_KEPT, LEAD_LENGTH } from './search.constants';
-import { type SearchInput, type SearchItem, type SearchResult, type TextMatch } from './search.types';
+import { type SearchInput, type SearchItem, type SearchKind, type SearchResult, type TextMatch } from './search.types';
 
 const joinSentences = (parts: readonly string[]) => parts.filter((part) => part.length > 0).join('. ');
 
@@ -57,9 +57,9 @@ const toDayItems = ({ entries }: SearchInput): SearchItem[] =>
 const toSavedItems = ({ people }: SearchInput): SearchItem[] =>
   people.flatMap((person): SearchItem[] => [
     ...person.giftIdeas.map(
-      (idea): SearchItem => ({ id: `gift-${idea.id}`, kind: 'saved', source: 'gift', targetId: person.id, title: idea.title, note: joinSentences([`Gift idea for ${person.name}`, idea.note]), label: 'Saved' }),
+      (idea): SearchItem => ({ id: `gift-${idea.id}`, kind: 'saved', source: 'gift', targetId: person.id, title: idea.title, note: joinSentences([`Gift idea for ${person.name}`, idea.note]), label: 'Gift idea' }),
     ),
-    ...(person.about ? [{ id: `about-${person.id}`, kind: 'saved', source: 'about', targetId: person.id, title: person.about, note: `About ${person.name}`, label: 'Saved' } satisfies SearchItem] : []),
+    ...(person.about ? [{ id: `about-${person.id}`, kind: 'saved', source: 'about', targetId: person.id, title: person.about, note: `About ${person.name}`, label: 'To remember' } satisfies SearchItem] : []),
   ]);
 
 export const getSearchItems = (input: SearchInput): SearchItem[] => [...toPersonItems(input), ...toPlanItems(input), ...toDayItems(input), ...toSavedItems(input)];
@@ -85,4 +85,9 @@ export const searchEverything = (input: SearchInput): SearchResult[] => {
       return words.every((word) => text.includes(word));
     })
     .map((item) => ({ ...item, titleMatch: findMatch(item.title, input.query), noteMatch: findMatch(item.note, input.query) }));
+};
+
+export const countKinds = (results: readonly SearchResult[]): Record<SearchKind, number> => {
+  const count = (kind: SearchKind) => results.filter((result) => result.kind === kind).length;
+  return { person: count('person'), plan: count('plan'), day: count('day'), saved: count('saved') };
 };
