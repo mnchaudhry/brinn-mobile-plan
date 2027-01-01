@@ -11,7 +11,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 3. Domain package | Done |
 | 4. Data layer | Done |
 | 5. Mascot and shared components | Done |
-| 6. Onboarding and tab shell | Not started |
+| 6. Onboarding and tab shell | Done |
 | 7. Add sheet | Not started |
 | 8. Today and Task | Not started |
 | 9. Plans and Goal | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 6: Onboarding and tab shell.
+Step 7: Add sheet.
 
 ## Checks
 
@@ -32,8 +32,7 @@ Step 6: Onboarding and tab shell.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-
-| Android emulator, Expo Go 54 | Gallery checked by eye: moods, shapes, colours, outfits, icons, controls |
+| Android emulator, Expo Go 54 | Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -44,6 +43,8 @@ The gallery is at `/gallery` and exists in development builds only.
 
 ## Notes
 
+- PR 5 was merged with a failing typecheck: typed routes are generated only after the dev server runs, and the header linked to screens that did not exist yet. PR 6 adds those routes and the check passes again.
+- Expo Go shows a notice that remote push is not supported there. The app uses local notifications only.
 - The Android manifest no longer asks for the camera, writing contacts or drawing over other apps. Photos come from the system picker.
 - `google-services.json` was already absent from `app.json`.
 
@@ -68,3 +69,12 @@ The boards draw a few things the field list in section 5 has no place for. These
 1. Is the old app (`com.brinn.mobile`) live on Play Store?
 2. Should the old push setup be removed for good? Local notifications do not need it.
 3. Should sample data stay in the first store build, or must it start empty?
+
+## Copy written here, not taken from a board
+
+| Where | Text |
+|---|---|
+| Morning notification | Take a look at your day |
+| Evening notification | Want to write about today? |
+| Daily reminder in Settings, under the button | Tap a chosen time again to stop it |
+| Meet and Remind when opened from Settings, button | Save |
