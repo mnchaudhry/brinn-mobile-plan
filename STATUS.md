@@ -7,11 +7,23 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | Step | State |
 |---|---|
 | 1. Clear and scaffold | Done |
-| 2 to 14 | Not started |
+| 2. Tokens and theme | Done |
+| 3. Domain package | Not started |
+| 4. Data layer | Not started |
+| 5. Mascot and shared components | Not started |
+| 6. Onboarding and tab shell | Not started |
+| 7. Add sheet | Not started |
+| 8. Today and Task | Not started |
+| 9. Plans and Goal | Not started |
+| 10. Journal and Day | Not started |
+| 11. People, Person, Person new | Not started |
+| 12. Search | Not started |
+| 13. Achievements, Settings, Appearance, Privacy, Lock | Not started |
+| 14. Polish and test pass | Not started |
 
 ## Next
 
-Step 2: `@brinn/tokens` and the theme.
+Step 3: Domain package.
 
 ## Checks
 

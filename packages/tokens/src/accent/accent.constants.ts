@@ -1,0 +1,9 @@
+export const WHITE = '#ffffff';
+export const BLACK = '#000000';
+export const ACCENT_INK = '#0a0a0a';
+export const DARK_BACKDROP = '#1c1c1a';
+export const LIGHT_BACKDROP = '#f7f7f2';
+export const DARK_WASH_BASE = '#161615';
+export const LIGHT_WASH = { wash0: 0.1, wash1: 0.125, wash2: 0.19 };
+export const DARK_WASH = { wash0: 0.14, wash1: 0.19, wash2: 0.27 };
+export const MIX_STEP = 0.04;
