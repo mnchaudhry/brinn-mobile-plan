@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { AddSheet } from '@/modules/add-sheet';
 import { ThemeProvider } from '@/providers/theme-provider';
 import { useAppShell } from './use-app-shell';
 
@@ -17,6 +18,7 @@ export const AppShell = () => {
             <Stack.Screen name="gallery" />
           </Stack.Protected>
         </Stack>
+        <AddSheet />
       </GestureHandlerRootView>
     </ThemeProvider>
   ) : null;

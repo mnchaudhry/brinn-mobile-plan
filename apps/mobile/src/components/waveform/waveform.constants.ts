@@ -9,5 +9,6 @@ export const WAVE_HEIGHTS = {
 
 export const WAVEFORM_STYLES = StyleSheet.create({
   row: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', overflow: 'hidden' },
+  packed: { justifyContent: 'flex-start', gap: 3 },
   bar: { width: 3, borderRadius: RADIUS.bar },
 });

@@ -12,7 +12,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 4. Data layer | Done |
 | 5. Mascot and shared components | Done |
 | 6. Onboarding and tab shell | Done |
-| 7. Add sheet | Not started |
+| 7. Add sheet | Done |
 | 8. Today and Task | Not started |
 | 9. Plans and Goal | Not started |
 | 10. Journal and Day | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 7: Add sheet.
+Step 8: Today and Task.
 
 ## Checks
 
@@ -32,7 +32,7 @@ Step 7: Add sheet.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -63,6 +63,8 @@ The boards draw a few things the field list in section 5 has no place for. These
 
 - The sample voice note has no sound file, so its play button runs for six seconds without audio. Notes recorded in the app play for real.
 - Icons, outfits and pictures are generated from the boards as plain path data and drawn by one component.
+- The board has no saved state inside the add sheet: saving closes it, the mascot smiles, and Today shows the "Written today" card.
+- A file chip shows the file size. The board shows "2 pages", which the system picker does not report.
 
 ## Questions for the owner
 
@@ -78,3 +80,5 @@ The boards draw a few things the field list in section 5 has no place for. These
 | Evening notification | Want to write about today? |
 | Daily reminder in Settings, under the button | Tap a chosen time again to stop it |
 | Meet and Remind when opened from Settings, button | Save |
+| Add sheet, microphone refused | I can’t hear you yet. The microphone is off for Brinn. Turn it on in your phone’s settings, or type instead. (buttons: Open settings, Type instead) |
+| Add sheet, adding to another day | Goes on the page for 24 January |
