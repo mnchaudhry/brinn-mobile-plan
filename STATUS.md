@@ -13,7 +13,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 5. Mascot and shared components | Done |
 | 6. Onboarding and tab shell | Done |
 | 7. Add sheet | Done |
-| 8. Today and Task | Not started |
+| 8. Today and Task | Done |
 | 9. Plans and Goal | Not started |
 | 10. Journal and Day | Not started |
 | 11. People, Person, Person new | Not started |
@@ -23,7 +23,7 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 
 ## Next
 
-Step 8: Today and Task.
+Step 9: Plans and Goal.
 
 ## Checks
 
@@ -32,7 +32,7 @@ Step 8: Today and Task.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -65,12 +65,18 @@ The boards draw a few things the field list in section 5 has no place for. These
 - Icons, outfits and pictures are generated from the boards as plain path data and drawn by one component.
 - The board has no saved state inside the add sheet: saving closes it, the mascot smiles, and Today shows the "Written today" card.
 - A file chip shows the file size. The board shows "2 pages", which the system picker does not report.
+- Add a plan is drawn on days ahead but its form is not. It opens the add sheet for that date and saves a plan without a time.
+- The task sheet draws a reminder time but no way to change it. Two small arrows move it by fifteen minutes. Place and After are text you can edit.
+- Task reminders are saved and shown, but no phone notification is scheduled for them.
+- The birthday row says "Wish Mum happy birthday"; the board says "Wish her", which would need to know a pronoun.
 
 ## Questions for the owner
 
 1. Is the old app (`com.brinn.mobile`) live on Play Store?
 2. Should the old push setup be removed for good? Local notifications do not need it.
 3. Should sample data stay in the first store build, or must it start empty?
+4. The new task form is not drawn (section 15). It was built as the title field plus the "Change this" controls. Is it right?
+5. Should a task reminder at a time send a phone notification? The plan only describes the daily ones.
 
 ## Copy written here, not taken from a board
 
@@ -82,3 +88,9 @@ The boards draw a few things the field list in section 5 has no place for. These
 | Meet and Remind when opened from Settings, button | Save |
 | Add sheet, microphone refused | I can’t hear you yet. The microphone is off for Brinn. Turn it on in your phone’s settings, or type instead. (buttons: Open settings, Type instead) |
 | Add sheet, adding to another day | Goes on the page for 24 January |
+| New task form | New task / What do you need to do? |
+| Add sheet for a day ahead | Add a plan / For Wednesday 27 January |
+| Task with no reminder | No reminder / Tap to add one |
+| Task already done | Not done yet |
+| Task that no longer exists | This task isn’t here any more. / See your plans |
+| Empty Today | Nothing for today yet. / Add something |

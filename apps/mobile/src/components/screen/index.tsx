@@ -10,15 +10,16 @@ interface Props extends Omit<ScrollViewProps, 'children' | 'style'> {
   footer?: ReactNode;
   hasBottomInset?: boolean;
   background?: ColorName;
+  scrollKey?: string;
 }
 
-export const Screen = ({ children, header, footer, hasBottomInset = false, background = 'page', contentContainerStyle, ...props }: Props) => {
+export const Screen = ({ children, header, footer, hasBottomInset = false, background = 'page', scrollKey, contentContainerStyle, ...props }: Props) => {
   const { styles, colors, paddings } = useScreen({ hasBottomInset });
 
   return (
     <KeyboardSpace style={[styles.screen, { paddingTop: paddings.top, backgroundColor: colors[background] }]}>
       {header}
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, !footer && { paddingBottom: paddings.bottom }, contentContainerStyle]} {...props}>
+      <ScrollView key={scrollKey} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, !footer && { paddingBottom: paddings.bottom }, contentContainerStyle]} {...props}>
         {children}
       </ScrollView>
       {footer ? <View style={[styles.footer, { paddingBottom: paddings.bottom }]}>{footer}</View> : null}
