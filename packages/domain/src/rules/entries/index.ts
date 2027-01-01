@@ -13,11 +13,11 @@ export const getEntryPhoto = (entry: Entry) => entry.attachments.find(({ kind })
 
 export const getEntryVoice = (entry: Entry) => entry.attachments.find(({ kind }) => kind === 'voice') ?? null;
 
-const getFirstSentence = (text: string) => {
-  const sentence = text.split(/(?<=[.!?])\s|\n/)[0]?.trim() ?? '';
-  if (sentence.length <= TITLE_LENGTH) return sentence.replace(/\.$/, '');
-  return `${sentence.slice(0, sentence.lastIndexOf(' ', TITLE_LENGTH))}…`;
-};
+const splitSentences = (text: string) => text.split(/(?<=[.!?])\s|\n/).map((sentence) => sentence.trim());
+
+const clipSentence = (sentence: string) => (sentence.length <= TITLE_LENGTH ? sentence.replace(/\.$/, '') : `${sentence.slice(0, sentence.lastIndexOf(' ', TITLE_LENGTH))}…`);
+
+const getFirstSentence = (text: string) => clipSentence(splitSentences(text)[0] ?? '');
 
 export const getEntryTitle = (entry: Entry) => {
   if (entry.title) return entry.title;
@@ -26,6 +26,11 @@ export const getEntryTitle = (entry: Entry) => {
   if (kind === 'voice') return 'A voice note';
   if (kind === 'photo') return 'A photo';
   return kind === 'file' ? 'A file' : 'How you felt';
+};
+
+export const getMention = (entry: Entry, name: string) => {
+  const mention = clipSentence(splitSentences(entry.body).find((sentence) => sentence.toLowerCase().includes(name.toLowerCase())) ?? entry.body.split('\n')[0] ?? '');
+  return mention === getEntryTitle(entry) ? '' : mention;
 };
 
 export const getNeighbourDays = (entries: readonly Entry[], date: string): NeighbourDays => {

@@ -16,14 +16,14 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 8. Today and Task | Done |
 | 9. Plans and Goal | Done |
 | 10. Journal and Day | Done |
-| 11. People, Person, Person new | Not started |
+| 11. People, Person, Person new | Done |
 | 12. Search | Not started |
 | 13. Achievements, Settings, Appearance, Privacy, Lock | Not started |
 | 14. Polish and test pass | Not started |
 
 ## Next
 
-Step 11: People, Person, Person new.
+Step 12: Search.
 
 ## Checks
 
@@ -32,7 +32,7 @@ Step 11: People, Person, Person new.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
 
@@ -77,6 +77,10 @@ The boards draw a few things the field list in section 5 has no place for. These
 - People on a day show a short fact ("Birthday on Saturday", "Friend"). The board's "Her birthday is on Saturday" and "Friend. She cooked" need a pronoun and notes about one day.
 - The Journal calendar shows the current month only, as drawn. Older pages are in "Your memories".
 - The delete sheet says "What I learned from it stays, unless you remove it from What I know about you", as drawn. That screen does not exist in this phase.
+- "Lately" on a person is made from the journal: the day's own title, and the sentence that names them. The board's hand-written lines for Mum ("Her old garden", "Dinner at hers") differ from the titles the Journal board gives the same days.
+- Add someone: the plus (or Return with nothing typed) opens the empty form; typing a name and Add adds them at once.
+- Message and Call are hidden for a person with no phone number.
+- A gift idea opens the newest day that mentions it. If no day does, the row has no arrow.
 
 ## Questions for the owner
 
@@ -87,6 +91,7 @@ The boards draw a few things the field list in section 5 has no place for. These
 5. Should a task reminder at a time send a phone notification? The plan only describes the daily ones.
 6. "All goals" and the goal cards open the new goal form, as drawn. Do you want a list of goals, and a way to check in on one?
 7. The Journal calendar has no way to an earlier month. Should it?
+8. A phone number and a birthday can only come from a contact: the form has no field for them, and what you type in "Anything I should know?" is kept as written. Is that enough?
 
 ## Copy written here, not taken from a board
 
@@ -114,3 +119,7 @@ The boards draw a few things the field list in section 5 has no place for. These
 | Unlock on a phone without a passcode | Set a passcode on your phone to open this. |
 | Words that were typed, not said | You wrote, 9:40 pm |
 | Unlock button without Face ID | Unlock with Touch ID / your fingerprint / your face / your passcode |
+| People, a birthday today or later | Mum’s birthday is today / tomorrow / 3 May. No gift ideas yet |
+| Person not found | I don’t know this person yet. / See your people |
+| Editing a person | The Person new form, with "Save" |
+| Contacts refused | I can’t see your contacts. A name still works |

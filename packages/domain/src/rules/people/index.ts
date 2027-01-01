@@ -1,11 +1,13 @@
-import { type Entry, type Person } from '../../entities/entities.types';
+import { type Entry, type GiftIdea, type Person } from '../../entities/entities.types';
 import { daysBetween, formatDayMonth, formatRelativeDay, formatWeekday, isoToDateKey } from '../dates';
 import { sortNewestFirst } from '../entries';
-import { countOf, formatTime } from '../times';
-import { GROUP_NAMES, SOON_DAYS, TOUCH_ORDER } from './people.constants';
+import { countOf, formatTime, toNumberWord } from '../times';
+import { GROUP_NAMES, QUIET_WEEKS, SOON_DAYS, TOUCH_ORDER } from './people.constants';
 import { type PersonContext, type PersonTouch } from './people.types';
 
-const withYear = (birthday: string, year: number) => `${year}${birthday.slice(4)}`;
+const isLeapYear = (year: number) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+
+const withYear = (birthday: string, year: number) => `${year}${birthday.endsWith('-02-29') && !isLeapYear(year) ? '-02-28' : birthday.slice(4)}`;
 
 export const getNextBirthday = (birthday: string, today: string) => {
   const year = Number(today.slice(0, 4));
@@ -67,4 +69,30 @@ export const getShortFact = (person: Person, today: string) => {
   const days = getDaysUntilBirthday(person, today);
   if (days === null || days >= SOON_DAYS || !person.birthday) return getRelationName(person);
   return days === 0 ? 'Birthday today' : `Birthday on ${formatWeekday(getNextBirthday(person.birthday, today))}`;
+};
+
+export const getLongestQuiet = (people: readonly Person[], context: Omit<PersonContext, 'person'>) => {
+  const quiet = people.map((person) => ({ person, weeks: getWeeksQuiet({ ...context, person }) })).filter(({ weeks }) => weeks >= QUIET_WEEKS);
+  return quiet.sort((a, b) => b.weeks - a.weeks)[0] ?? null;
+};
+
+export const formatQuiet = (weeks: number) => `Quiet for ${toNumberWord(weeks)} ${weeks === 1 ? 'week' : 'weeks'}`;
+
+export const formatBirthdayTitle = ({ name }: Person, days: number, next: string) => {
+  if (days < 2) return `${name}’s birthday is ${days === 0 ? 'today' : 'tomorrow'}`;
+  return `${name}’s birthday is ${days < SOON_DAYS ? formatWeekday(next) : formatDayMonth(next)}`;
+};
+
+export const isUntold = ({ group, relation, about }: Person) => group === 'other' && !relation && !about;
+
+export const getPersonNote = (context: PersonContext) => {
+  const { person, plans, today } = context;
+  if (isUntold(person)) return 'Added. Tell me who they are';
+  const isMeeting = plans.some(({ personIds, date }) => personIds.includes(person.id) && date === today);
+  return [getRelationName(person), isMeeting ? 'You’re meeting today' : person.lately].filter(Boolean).join('. ');
+};
+
+export const getGiftEntry = ({ title }: GiftIdea, entries: readonly Entry[]) => {
+  const subject = title.split(' ').at(-1)?.toLowerCase();
+  return subject ? (entries.find(({ title: name, body }) => `${name} ${body}`.toLowerCase().includes(subject)) ?? null) : null;
 };

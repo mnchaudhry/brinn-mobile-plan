@@ -33,3 +33,7 @@ jest.mock('expo-local-authentication', () => ({
   supportedAuthenticationTypesAsync: jest.fn(async () => [2]),
   authenticateAsync: jest.fn(async () => ({ success: true })),
 }));
+jest.mock('expo-contacts', () => ({
+  requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  presentContactPickerAsync: jest.fn(async () => ({ name: 'Sara Khan', phoneNumbers: [{ number: '+44 7700 900105' }], birthday: { day: 29, month: 1 } })),
+}));
