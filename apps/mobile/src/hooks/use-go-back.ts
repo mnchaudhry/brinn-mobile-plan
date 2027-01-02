@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 
-export const useBackHeader = () => {
+export const useGoBack = () => {
   const router = useRouter();
 
   const goBack = () => {

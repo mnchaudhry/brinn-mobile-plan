@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useRouter } from 'expo-router';
 import { completeOnboarding, updateSettings } from '@brinn/domain/actions/settings';
 import { useActionDeps } from '@/hooks/use-action-deps';
+import { useGoBack } from '@/hooks/use-go-back';
 import { useSettings } from '@/hooks/use-settings';
 import { useStartOverAt } from '@/hooks/use-start-over-at';
 import { askForNotifications, scheduleDailyReminders } from '@/lib/notifications';
@@ -10,7 +10,7 @@ import { createRemindStyles } from './remind.styles';
 import { type ReminderSlot } from './remind.types';
 
 export const useRemind = ({ isInSettings }: { isInSettings: boolean }) => {
-  const router = useRouter();
+  const { goBack } = useGoBack();
   const { startOverAt } = useStartOverAt();
   const deps = useActionDeps();
   const { settings, mascotName } = useSettings();
@@ -31,7 +31,7 @@ export const useRemind = ({ isInSettings }: { isInSettings: boolean }) => {
     await scheduleDailyReminders({ name: mascotName, ...chosen });
     if (isInSettings) {
       await updateSettings(chosen, deps);
-      router.dismissTo('/settings');
+      goBack();
     } else {
       await completeOnboarding(chosen, deps);
       startOverAt('/today');

@@ -4,12 +4,14 @@ import { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { updateSettings } from '@brinn/domain/actions/settings';
 import { useActionDeps } from '@/hooks/use-action-deps';
+import { useGoBack } from '@/hooks/use-go-back';
 import { useStyles } from '@/theme/use-styles';
 import { createMeetStyles } from './meet.styles';
 import { useMeetForm } from './use-meet-form';
 
 export const useMeet = ({ isInSettings }: { isInSettings: boolean }) => {
   const router = useRouter();
+  const { goBack } = useGoBack();
   const insets = useSafeAreaInsets();
   const deps = useActionDeps();
   const { styles } = useStyles(createMeetStyles);
@@ -21,7 +23,7 @@ export const useMeet = ({ isInSettings }: { isInSettings: boolean }) => {
 
   const save = async () => {
     await updateSettings({ mascot: form.shape, mascotColor: form.pickedColor, mascotName: form.savedName }, deps);
-    if (isInSettings) router.dismissTo('/settings');
+    if (isInSettings) goBack();
     else router.push('/remind');
   };
 
