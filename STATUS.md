@@ -58,7 +58,7 @@ Checked on an Android emulator in Expo Go, on the development server. Nothing wa
 
 ### Flows
 
-The 12 Maestro flows are in `apps/mobile/e2e`. Maestro is not installed, so they have not run in Maestro. A small script read the same files and drove the emulator through adb: all 12 passed, with two differences. Starting fresh used the developer menu in place of clearing the app, and in flow 5 the Done button while recording was tapped by position, because the moving bars stop the Android screen reader dump.
+The 12 Maestro flows are in `apps/mobile/e2e`. Maestro is not installed, so they have not run in Maestro. A small script read the same files and drove the emulator through adb: all 12 passed, with two differences. Flows 1 and 12 were run again after the last fixes, the others were not. Starting fresh used the developer menu in place of clearing the app, and in flow 5 the Done button while recording was tapped by position, because the moving bars stop the Android screen reader dump.
 
 ### Also looked at
 
