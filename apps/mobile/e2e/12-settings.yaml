@@ -1,0 +1,31 @@
+appId: com.brinn.mobile
+name: Settings, appearance, mascot, lock, download and delete
+---
+# The phone needs a PIN of 1234 and no fingerprint or face.
+- runFlow: helpers/onboard.yaml
+- tapOn: "Your menu"
+- tapOn: "Settings.*"
+- tapOn: "Appearance.*"
+- tapOn: "Dark"
+- tapOn: "Same as phone"
+- tapOn: "Light"
+- tapOn: "Mascot and colour.*"
+- tapOn: "Flame"
+- tapOn: "Save"
+- back
+- tapOn: "Privacy and data"
+- tapOn:
+    text: "Lock with.*"
+    index: 1
+- inputText: "1234"
+- pressKey: Enter
+- assertVisible:
+    text: "Lock with.*"
+    checked: true
+- tapOn: "Download everything.*"
+- assertVisible: "brinn-data.json"
+- back
+- assertVisible: "Your copy is ready"
+- tapOn: "Delete everything.*"
+- tapOn: "Delete everything"
+- assertVisible: "Brinn\\. The assistant.*"

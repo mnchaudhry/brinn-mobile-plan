@@ -1,0 +1,13 @@
+appId: com.brinn.mobile
+name: Add sheet, write and open the day
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Talk to Rocky, or add something"
+- tapOn: "Write something"
+- inputText: "A quiet start"
+- hideKeyboard
+- tapOn: "Save"
+- scrollUntilVisible:
+    element: "Written today.*"
+- tapOn: "Written today.*"
+- assertVisible: "A quiet start"

@@ -1,0 +1,27 @@
+appId: com.brinn.mobile
+name: Start, Meet, Remind, Today
+---
+- launchApp:
+    clearState: true
+- tapOn: "Brinn\\. The assistant.*"
+- tapOn: "Flame"
+- assertVisible: "Ember"
+- tapOn: "Violet"
+- tapOn:
+    text: "Its name"
+    index: 1
+- eraseText
+- inputText: "Coco"
+- hideKeyboard
+- tapOn: "Nice to meet you"
+- tapOn:
+    text: "Other"
+    index: 0
+- repeat:
+    times: 15
+    commands:
+      - tapOn: "5 minutes earlier"
+- tapOn: "Set 6:45 am"
+- assertVisible: "6:45"
+- tapOn: "Sounds good"
+- assertVisible: "Talk to Coco, or add something"

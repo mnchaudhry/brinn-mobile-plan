@@ -1,0 +1,22 @@
+appId: com.brinn.mobile
+name: Add sheet, a voice note, a photo and a file
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Talk to Rocky, or add something"
+- tapOn: "Talk"
+- assertVisible: "Rocky is listening"
+- tapOn: "Done"
+- assertVisible: "Play your voice note"
+- tapOn: "Save"
+- assertNotVisible: "Play your voice note"
+# The phone needs at least one photo, and one file in Downloads.
+- tapOn: "Talk to Rocky, or add something"
+- tapOn: "Photo"
+- tapOn: "Photo taken.*"
+- tapOn: "Done"
+- tapOn: "Remove photo"
+- assertNotVisible: "Remove photo"
+- tapOn: "File"
+- tapOn: "booking.pdf"
+- tapOn: "Remove file"
+- assertNotVisible: "Remove file"

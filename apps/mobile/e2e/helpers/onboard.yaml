@@ -1,0 +1,9 @@
+appId: com.brinn.mobile
+name: Start fresh and reach Today
+---
+- launchApp:
+    clearState: true
+- tapOn: "Brinn\\. The assistant.*"
+- tapOn: "Nice to meet you"
+- tapOn: "Sounds good"
+- assertVisible: "Next, at 11:00"

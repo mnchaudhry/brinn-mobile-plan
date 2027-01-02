@@ -20,7 +20,7 @@ export const DayTile = ({ entry, day, height, hasPhoto = true, children }: Props
 
   return entry.locked ? (
     <View style={[styles.tile, styles.locked, { height }]}>
-      <AppText maxFontSizeMultiplier={1} style={styles.lockedDay}>
+      <AppText allowFontScaling={false} style={styles.lockedDay}>
         {day}
       </AppText>
       <Icon name="lock" size={15} />
@@ -31,7 +31,7 @@ export const DayTile = ({ entry, day, height, hasPhoto = true, children }: Props
       {photo ? <View style={styles.shade} /> : null}
       {mark ? <DayMark mark={mark} isOnPhoto={photo !== null} /> : null}
       {children}
-      <AppText maxFontSizeMultiplier={1} style={[styles.day, textStyle]}>
+      <AppText allowFontScaling={false} style={[styles.day, textStyle]}>
         {day}
       </AppText>
     </View>

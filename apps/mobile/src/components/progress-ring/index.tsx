@@ -29,7 +29,7 @@ export const ProgressRing = ({ now, of }: Props) => {
           fill="none"
         />
       </Svg>
-      <AppText maxFontSizeMultiplier={1} style={{ fontFamily: FONTS.heading, fontSize: 12, lineHeight: 15, letterSpacing: -0.24 }}>
+      <AppText allowFontScaling={false} style={{ fontFamily: FONTS.heading, fontSize: 12, lineHeight: 15, letterSpacing: -0.24 }}>
         {`${now}/${of}`}
       </AppText>
     </View>

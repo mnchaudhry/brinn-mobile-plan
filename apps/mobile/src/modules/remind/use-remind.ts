@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { completeOnboarding, updateSettings } from '@brinn/domain/actions/settings';
 import { useActionDeps } from '@/hooks/use-action-deps';
 import { useSettings } from '@/hooks/use-settings';
+import { useStartOverAt } from '@/hooks/use-start-over-at';
 import { askForNotifications, scheduleDailyReminders } from '@/lib/notifications';
 import { useStyles } from '@/theme/use-styles';
 import { createRemindStyles } from './remind.styles';
@@ -10,6 +11,7 @@ import { type ReminderSlot } from './remind.types';
 
 export const useRemind = ({ isInSettings }: { isInSettings: boolean }) => {
   const router = useRouter();
+  const { startOverAt } = useStartOverAt();
   const deps = useActionDeps();
   const { settings, mascotName } = useSettings();
   const { styles } = useStyles(createRemindStyles);
@@ -29,10 +31,10 @@ export const useRemind = ({ isInSettings }: { isInSettings: boolean }) => {
     await scheduleDailyReminders({ name: mascotName, ...chosen });
     if (isInSettings) {
       await updateSettings(chosen, deps);
-      router.back();
+      router.dismissTo('/settings');
     } else {
       await completeOnboarding(chosen, deps);
-      router.dismissTo('/today');
+      startOverAt('/today');
     }
   };
 

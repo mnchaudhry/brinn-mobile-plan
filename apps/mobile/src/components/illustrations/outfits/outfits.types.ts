@@ -4,5 +4,5 @@ import { type VectorShape } from '../../vector/vector.types';
 export interface Outfit {
   slot: OutfitSlot;
   shapes: readonly VectorShape[];
-  crop?: string;
+  crop: string;
 }

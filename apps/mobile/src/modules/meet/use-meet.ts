@@ -21,7 +21,7 @@ export const useMeet = ({ isInSettings }: { isInSettings: boolean }) => {
 
   const save = async () => {
     await updateSettings({ mascot: form.shape, mascotColor: form.pickedColor, mascotName: form.savedName }, deps);
-    if (isInSettings) router.back();
+    if (isInSettings) router.dismissTo('/settings');
     else router.push('/remind');
   };
 

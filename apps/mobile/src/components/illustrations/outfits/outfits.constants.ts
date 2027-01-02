@@ -8,6 +8,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M470 705L300 630q-20 75 0 150zM470 705l170-75q20 75 0 150z', fill: '#E4577E' },
       { d: 'M458 664h24a26 26 0 0 1 26 26v30a26 26 0 0 1 -26 26h-24a26 26 0 0 1 -26 -26v-30a26 26 0 0 1 26 -26z', fill: '#B93A60' },
     ],
+    crop: '270 506 400 400',
   },
   'fresh-start': {
     slot: 'hat',
@@ -15,6 +16,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M268 160Q470 66 666 160L704 236Q470 128 230 236z', fill: '#E4577E' },
       { d: 'M252 190Q470 90 682 190L691 208Q470 106 243 208z', fill: '#FFFFFF' },
     ],
+    crop: '217 -87 500 500',
   },
   'picture-this': {
     slot: 'neck',
@@ -26,6 +28,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M432 726a38 38 0 1 0 76 0a38 38 0 1 0 -76 0z', fill: '#5C93B8' },
       { d: 'M559 676a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z', fill: '#F2B84B' },
     ],
+    crop: '115 291 700 700',
   },
   'full-page': {
     slot: 'hat',
@@ -34,6 +37,7 @@ export const OUTFITS: Readonly<Record<string, Outfit>> = {
       { d: 'M210 120Q470 40 724 120L712 158Q470 80 226 158z', fill: '#5E4896' },
       { d: 'M486-46q-4-34 18-50', stroke: '#5E4896', strokeWidth: 22, isRound: true },
     ],
+    crop: '180 -259 580 580',
   },
   'on-a-roll': {
     slot: 'neck',

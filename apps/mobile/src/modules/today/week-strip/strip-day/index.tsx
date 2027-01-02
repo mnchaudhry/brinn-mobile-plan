@@ -19,16 +19,16 @@ export const StripDay = ({ date, isSelected, onSelect }: Props) => {
     <PressableScale label={label} accessibilityState={{ selected: isSelected }} onPress={press}>
       {entry ? (
         <DayTile entry={entry} day={number} height={46}>
-          <AppText maxFontSizeMultiplier={1} style={weekdayStyle}>
+          <AppText allowFontScaling={false} style={weekdayStyle}>
             {weekday}
           </AppText>
         </DayTile>
       ) : (
         <View style={tileStyle}>
-          <AppText maxFontSizeMultiplier={1} color={textColor} style={styles.weekday}>
+          <AppText allowFontScaling={false} color={textColor} style={styles.weekday}>
             {weekday}
           </AppText>
-          <AppText maxFontSizeMultiplier={1} color={textColor} style={styles.number}>
+          <AppText allowFontScaling={false} color={textColor} style={styles.number}>
             {number}
           </AppText>
           {kind === 'birthday' ? <Icon name="cake" size={13} strokeWidth={2.4} color="pinkInk" /> : <DayDot kind={kind} />}

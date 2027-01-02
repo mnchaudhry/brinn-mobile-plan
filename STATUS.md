@@ -19,11 +19,11 @@ Each step of `PLAN.md` section 12 is one PR into `dev`. Nothing is merged into `
 | 11. People, Person, Person new | Done |
 | 12. Search | Done |
 | 13. Achievements, Settings, Appearance, Privacy, Lock | Done |
-| 14. Polish and test pass | Not started |
+| 14. Polish and test pass | Done, with the items under Not checked still open |
 
 ## Next
 
-Step 14: Polish and test pass.
+All steps are in `dev`. What is left needs the owner or another machine: the questions below, iOS, a release build, a real screen reader, and Maestro itself.
 
 ## Checks
 
@@ -32,14 +32,47 @@ Step 14: Polish and test pass.
 | `pnpm typecheck:mobile` | Pass |
 | `pnpm lint:mobile` (zero warnings) | Pass |
 | `pnpm test:mobile` | Pass |
-| Android emulator, Expo Go 54 | Settings, Achievements, Appearance, Privacy and data, Lock|Looks match the boards. Lock turned on with a PIN, cold start locked, Back and links do not get past it, 30 seconds away stays open, a minute away locks. Download opens the share sheet. Delete everything lands on the first screen with default settings. Developer menu reset and empty Search: empty, results, filters, no result, and Back from a result. People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
+| Android emulator, Expo Go 54 | Settings, Achievements, Appearance, Privacy and data, Lock: looks match the boards. Lock turned on with a PIN, cold start locked, Back and links do not get past it, 30 seconds away stays open, a minute away locks. Download opens the share sheet. Delete everything lands on the first screen with default settings. Developer menu reset and empty. Search: empty, results, filters, no result, and Back from a result. People, Mum's page and Person new against the boards. Journal: calendar and memories. Day: written, menu, editor, empty, ahead; locking and opening a page with the emulator's PIN. Plans: scrolled through every section. Goal: form with keyboard. Today: days ahead, week strip, people cards, adding a plan. Task: detail, change sheet, new task. Add sheet: typing with the keyboard, recording, refused microphone, photo and file pickers opening (the pickers had nothing to choose). Gallery checked by eye: moods, shapes, colours, outfits, icons, controls. Onboarding: every control, sliders, dial, permission prompt, arrival on Today |
 
 The gallery is at `/gallery` and exists in development builds only.
+
+## Acceptance (`PLAN.md` section 13)
+
+Checked on an Android emulator in Expo Go, on the development server. Nothing was checked on iOS.
+
+| Item | State | Evidence |
+|---|---|---|
+| Every route matches its screenshot at 390 wide | Checked on Android | Side by side by eye, step by step. Differences are in Notes and Choices |
+| Dark mode and "Same as phone" | Checked on Android | 18 routes and the add sheet in dark, four against their dark boards. "Same as phone" followed the system both ways with a sheet open. The time dial, day menu and task sheet in dark were not looked at again |
+| Shapes and colours | Checked on Android | All 28 pairs in the gallery. A very light and a very dark custom colour on Today, Plans, Day, Journal and Settings. Contrast is unit tested in `@brinn/tokens` |
+| Eyes | Partly | Blink, drift, touch and typing seen earlier in the build. Still with system animations off. Not checked with iOS reduced motion |
+| Every tap in section 14, Android back | Checked on Android | The 12 flows below |
+| Add sheet over each tab and detail screen | Partly | Opened over Today, People, Plans and Day |
+| Locked words hidden in Journal, Search, People and export | Checked | Unit and screen tests, and Journal and Day on the emulator |
+| Delete everything | Checked | Screen test (data, settings, notifications, files) and on the emulator. Back does not return to the old screens |
+| Airplane mode, no network | Partly | The app was used in airplane mode and no app code makes a request. Traffic was not recorded |
+| Permissions asked only when needed | Checked on Android | Microphone on Talk, notifications on saving reminders, contacts on picking one |
+| VoiceOver and TalkBack | Not checked | Labels and roles exist and the flows find controls by them, but no screen reader was run |
+| Typecheck, lint, tests, `expo-doctor`, release builds | Partly | All pass, `expo-doctor` 18 of 18, and `expo export` works for Android and iOS. No release build was made |
+| No hex, `as` or `any` | Checked | Lint rules and a grep |
+
+### Flows
+
+The 12 Maestro flows are in `apps/mobile/e2e`. Maestro is not installed, so they have not run in Maestro. A small script read the same files and drove the emulator through adb: all 12 passed, with two differences. Starting fresh used the developer menu in place of clearing the app, and in flow 5 the Done button while recording was tapped by position, because the moving bars stop the Android screen reader dump.
+
+### Also looked at
+
+- 360 wide with text at 1.3, and 426 wide.
+- Empty data on every tab and on Achievements and Search.
+- A task title of three lines, and the goal form with the keyboard open.
 
 ## Not checked
 
 - iOS: no Xcode on the build machine, so nothing has run on iOS.
 - Android release build: no Gradle or EAS build was run.
+- Maestro itself, TalkBack and VoiceOver.
+- Reminders arriving at their time, and calls and messages on a phone with a SIM.
+- Face and fingerprint. The lock was checked with a PIN only.
 
 ## Notes
 
@@ -90,6 +123,9 @@ The boards draw a few things the field list in section 5 has no place for. These
 - The lock row is hidden, and the lock opens by itself, on a phone with no passcode, because nothing could open it again. Turning the lock off does not ask first. The app switcher preview is not hidden while Brinn is locked.
 - The lock screen and a locked page show "Use my passcode" only when the phone also has a face or a fingerprint.
 - Achievement pictures use square crops, because react-native-svg on Android moves a picture whose view box is not square and does not start at zero.
+- The developer menu's code is in the release bundle but nothing opens it there.
+- Text in chips, day tiles and the add tiles grows less than the phone's text size, so that the words stay whole at 360 wide.
+- After onboarding and after deleting everything, Back leaves the app. Before step 14 it went back to the earlier screens.
 
 ## Questions for the owner
 

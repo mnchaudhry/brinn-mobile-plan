@@ -1,0 +1,15 @@
+appId: com.brinn.mobile
+name: Search, results, filters and no result
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Search everything"
+- inputText: "jasmine"
+- hideKeyboard
+- assertVisible: "All"
+- tapOn: "Journal.*"
+- tapOn: "People.*"
+- tapOn: "All"
+- tapOn: "Clear search"
+- inputText: "zebra"
+- hideKeyboard
+- assertVisible: "Nothing about “zebra” yet"

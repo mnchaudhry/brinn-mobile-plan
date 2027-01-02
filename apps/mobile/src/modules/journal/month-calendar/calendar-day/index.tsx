@@ -20,12 +20,12 @@ export const CalendarDay = ({ date, isInMonth, hasMonthName }: Props) => {
         <DayTile entry={entry} day={day} height={42} />
       ) : (
         <View style={cellStyle}>
-          <AppText maxFontSizeMultiplier={1} color={color} style={styles.day}>
+          <AppText allowFontScaling={false} color={color} style={styles.day}>
             {day}
           </AppText>
           {isToday ? <Icon name="plusBadge" size={13} strokeWidth={2.4} /> : null}
           {month ? (
-            <AppText maxFontSizeMultiplier={1} color={color} style={styles.month}>
+            <AppText allowFontScaling={false} color={color} style={styles.month}>
               {month}
             </AppText>
           ) : null}
