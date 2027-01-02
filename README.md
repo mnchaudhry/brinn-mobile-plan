@@ -17,3 +17,13 @@ pnpm install
 pnpm dev:mobile
 pnpm check:mobile
 ```
+
+## Flows
+
+The Maestro flows are in `apps/mobile/e2e`, one per flow in `PLAN.md` section 14. They need a build with the id `com.brinn.mobile`:
+
+```
+maestro test apps/mobile/e2e
+```
+
+Flows 5, 8 and 12 say at the top or in place what the phone needs first (a photo and a file, or a PIN).

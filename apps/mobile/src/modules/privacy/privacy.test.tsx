@@ -79,11 +79,13 @@ describe('Privacy and data', () => {
   });
 
   it('deletes everything and starts again', async () => {
-    const screens = renderRouter('app', { initialUrl: '/settings/privacy' });
+    const screens = renderRouter('app', { initialUrl: '/settings' });
+    fireEvent.press(await screen.findByRole('button', { name: 'Privacy and data' }));
     fireEvent.press(await screen.findByRole('button', { name: /^Delete everything/ }));
     expect(screen.getByText('Delete everything?')).toBeTruthy();
     await act(async () => fireEvent.press(screen.getAllByRole('button', { name: 'Delete everything' }).at(-1) ?? screen.root));
     expect(screens.getPathname()).toBe('/start');
+    expect(router.canGoBack()).toBe(false);
     expect(useDataStore.getState()).toMatchObject({ entries: [], people: [], tasks: [], settings: { userName: '', onboardedAt: null } });
     expect(cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
     expect(deleteKeptFiles).toHaveBeenCalled();

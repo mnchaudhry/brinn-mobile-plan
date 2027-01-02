@@ -9,11 +9,11 @@ interface Props {
 }
 
 export const OutfitPicture = ({ outfit, size }: Props) => {
-  const shapes = outfit === ROLL_KEY ? SCARF_ICON : OUTFITS[outfit]?.shapes;
+  const picture = OUTFITS[outfit];
 
-  return shapes ? (
-    <Svg width={size} height={size} viewBox={OUTFITS[outfit]?.crop ?? '120 -120 700 900'}>
-      <VectorPaths shapes={shapes} />
+  return picture ? (
+    <Svg width={size} height={size} viewBox={picture.crop}>
+      <VectorPaths shapes={outfit === ROLL_KEY ? SCARF_ICON : picture.shapes} />
     </Svg>
   ) : null;
 };

@@ -1,0 +1,25 @@
+appId: com.brinn.mobile
+name: Plans, add, open, change and finish a task
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Plans"
+- tapOn: "Add something you need to do"
+- inputText: "Call the plumber"
+- tapOn: "Add"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Call the plumber.*"
+- scrollUntilVisible:
+    element: "Client notes for Bilal.*"
+    direction: UP
+- tapOn: "Client notes for Bilal.*"
+- tapOn: "Write up the three points.*"
+- assertVisible:
+    text: "Write up the three points.*"
+    checked: true
+- tapOn: "Reminder at 10:00.*"
+- tapOn: "Fifteen minutes later"
+- tapOn: "Save"
+- assertVisible: "Reminder at 10:15"
+- tapOn: "It’s done"
+- assertVisible: "Plans"

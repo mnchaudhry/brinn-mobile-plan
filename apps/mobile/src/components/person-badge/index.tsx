@@ -16,7 +16,7 @@ export const PersonBadge = ({ name, size = 38, color = 'page' }: Props) => {
 
   return (
     <View accessible={false} style={[PERSON_BADGE_STYLES.circle, { width: size, height: size, backgroundColor: colors[color] }]}>
-      <AppText maxFontSizeMultiplier={1} style={{ fontFamily: FONTS.heading, fontSize: Math.round(size * 0.42), lineHeight: Math.round(size * 0.56) }}>
+      <AppText allowFontScaling={false} style={{ fontFamily: FONTS.heading, fontSize: Math.round(size * 0.42), lineHeight: Math.round(size * 0.56) }}>
         {name.charAt(0).toUpperCase()}
       </AppText>
     </View>

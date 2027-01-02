@@ -1,0 +1,34 @@
+appId: com.brinn.mobile
+name: People, filter, add, edit and message
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "People"
+- tapOn: "Work"
+- assertNotVisible: "Mum\\. Family.*"
+- tapOn: "All"
+- tapOn: "Add someone with the form"
+- tapOn:
+    text: "Name"
+    index: 1
+- inputText: "Omar"
+- hideKeyboard
+- tapOn: "Friend"
+- tapOn: "Add them"
+- scrollUntilVisible:
+    element: "Omar.*"
+- tapOn: "Omar.*"
+- tapOn: "Edit Omar"
+- tapOn:
+    text: "Name"
+    index: 1
+- inputText: " Khan"
+- hideKeyboard
+- tapOn: "Save"
+- assertVisible: "Omar Khan"
+- back
+- scrollUntilVisible:
+    element: "Mum\\. Family.*"
+    direction: UP
+- tapOn: "Mum\\. Family.*"
+- assertVisible: "Message Mum"
+- tapOn: "Message Mum"

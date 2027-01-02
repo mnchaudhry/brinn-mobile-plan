@@ -1,0 +1,9 @@
+appId: com.brinn.mobile
+name: Achievements, open an earned one and wear it
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Get started, 7 of 10 done"
+- tapOn: "Full page, earned"
+- assertVisible: "A beret"
+- tapOn: "Put it on Rocky"
+- assertVisible: "Take it off"

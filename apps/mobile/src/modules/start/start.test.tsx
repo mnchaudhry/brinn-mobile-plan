@@ -1,5 +1,6 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { scheduleNotificationAsync } from 'expo-notifications';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
 describe('Onboarding', () => {
@@ -21,6 +22,7 @@ describe('Onboarding', () => {
 
     expect(await screen.findByRole('button', { name: 'Talk to Coco, or add something' })).toBeTruthy();
     expect(getPathname()).toBe('/today');
+    expect(router.canGoBack()).toBe(false);
     expect(scheduleNotificationAsync).toHaveBeenCalledWith(expect.objectContaining({ identifier: 'daily-morning', trigger: { type: 'daily', hour: 6, minute: 45 } }));
     await act(async () => undefined);
   });

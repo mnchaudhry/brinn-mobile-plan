@@ -1,0 +1,13 @@
+appId: com.brinn.mobile
+name: Today, tick a task and open the next one
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Thank Aisha for lunch.*"
+- assertVisible:
+    text: "Thank Aisha for lunch.*"
+    checked: true
+- tapOn: "Next, at 11:00.*"
+- assertVisible: "Client notes for Bilal"
+- assertVisible: "Steps"
+- back
+- assertVisible: "Your people"

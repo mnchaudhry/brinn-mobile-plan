@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'expo-router';
 import { deleteEverything, exportData } from '@brinn/domain/actions/data';
 import { useDataContext } from '@/hooks/use-data-context';
 import { useEntries } from '@/hooks/use-entries';
+import { useStartOverAt } from '@/hooks/use-start-over-at';
 import { authenticate, hasPhoneLock } from '@/lib/authenticate';
 import { deleteExport, shareExport } from '@/lib/export-file';
 import { deleteKeptFiles } from '@/lib/files';
@@ -11,7 +11,7 @@ import { useAddSheetStore } from '@/stores/add-sheet-store';
 import { EXPORT_NOTES } from './privacy.constants';
 
 export const usePrivacy = () => {
-  const router = useRouter();
+  const { startOverAt } = useStartOverAt();
   const { deps, reseed } = useDataContext();
   const hasLockedPages = useEntries().some(({ locked }) => locked);
   const [canLock, setCanLock] = useState(false);
@@ -40,7 +40,7 @@ export const usePrivacy = () => {
     deleteExport();
     useAddSheetStore.getState().clearDraft();
     await reseed('empty');
-    router.dismissTo('/start');
+    startOverAt('/start');
   };
 
   useEffect(() => {

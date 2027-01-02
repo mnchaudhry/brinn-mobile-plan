@@ -20,7 +20,7 @@ export const AddTile = ({ title, icon, background, color = 'ink', onPress }: Pro
   return (
     <PressableScale label={title} onPress={onPress} style={[ADD_TILE_STYLES.tile, { backgroundColor: colors[background] }]}>
       <Icon name={icon} size={22} strokeWidth={1.8} color={color} />
-      <AppText variant="buttonBold" color={color} numberOfLines={1}>
+      <AppText variant="buttonBold" color={color} numberOfLines={1} allowFontScaling={false}>
         {title}
       </AppText>
     </PressableScale>

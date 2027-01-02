@@ -1,10 +1,10 @@
-import { useRouter } from 'expo-router';
 import { completeOnboarding } from '@brinn/domain/actions/settings';
 import { useDataContext } from '@/hooks/use-data-context';
 import { useSettings } from '@/hooks/use-settings';
+import { useStartOverAt } from '@/hooks/use-start-over-at';
 
 export const useDevMenu = ({ onClose }: { onClose: () => void }) => {
-  const router = useRouter();
+  const { startOverAt } = useStartOverAt();
   const { deps, reseed } = useDataContext();
   const { settings } = useSettings();
 
@@ -21,13 +21,13 @@ export const useDevMenu = ({ onClose }: { onClose: () => void }) => {
   const replayOnboarding = async () => {
     onClose();
     await deps.repositories.settings.clear();
-    router.dismissTo('/start');
+    startOverAt('/start');
   };
 
   const skipOnboarding = async () => {
     onClose();
     await completeOnboarding({ morningAt: settings.morningAt, eveningAt: settings.eveningAt }, deps);
-    router.dismissTo('/today');
+    startOverAt('/today');
   };
 
   return {

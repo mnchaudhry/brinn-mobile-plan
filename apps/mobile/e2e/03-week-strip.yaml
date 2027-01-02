@@ -1,0 +1,11 @@
+appId: com.brinn.mobile
+name: Week strip, a past day, tomorrow and back to today
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Sunday 24 January.*"
+- assertVisible: "You said, 9:40 pm"
+- back
+- tapOn: "Wed 27 January.*"
+- assertVisible: "Tomorrow"
+- tapOn: "Back to today"
+- assertVisible: "Tuesday 26 January"

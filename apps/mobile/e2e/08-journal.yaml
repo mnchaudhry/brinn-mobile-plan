@@ -1,0 +1,27 @@
+appId: com.brinn.mobile
+name: Journal, edit, lock, open and delete a day
+---
+# The phone needs a PIN of 1234 and no fingerprint or face.
+- runFlow: helpers/onboard.yaml
+- tapOn: "Journal"
+- tapOn: "22 January.*"
+- tapOn: "Edit, lock or delete this day"
+- tapOn: "Edit this page"
+- tapOn: "Title"
+- eraseText
+- inputText: "A promise kept"
+- hideKeyboard
+- tapOn: "Save"
+- assertVisible: "A promise kept"
+- tapOn: "Edit, lock or delete this day"
+- tapOn: "Lock this page"
+- assertVisible: "Locked page"
+- assertNotVisible: "A promise kept"
+- tapOn: "Unlock with.*"
+- inputText: "1234"
+- pressKey: Enter
+- assertVisible: "A promise kept"
+- tapOn: "Edit, lock or delete this day"
+- tapOn: "Delete this day"
+- tapOn: "Delete this day"
+- assertVisible: "Friday 22 January is deleted"

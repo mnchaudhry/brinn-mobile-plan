@@ -1,0 +1,16 @@
+appId: com.brinn.mobile
+name: Goal, create one and find it in Plans
+---
+- runFlow: helpers/onboard.yaml
+- tapOn: "Plans"
+- scrollUntilVisible:
+    element: "All goals"
+- tapOn: "All goals"
+- tapOn: "Your goal"
+- inputText: "Learn to swim"
+- hideKeyboard
+- tapOn: "This month"
+- tapOn: "Next"
+- scrollUntilVisible:
+    element: "Learn to swim.*"
+- assertVisible: "Not started yet"

@@ -23,7 +23,7 @@ export const PersonCard = ({ person, touch }: Props) => {
             <AppText numberOfLines={1} style={styles.name}>
               {person.name}
             </AppText>
-            <AppText variant="tiny" numberOfLines={1}>
+            <AppText variant="tiny" numberOfLines={1} maxFontSizeMultiplier={1.1}>
               {touch.note}
             </AppText>
           </View>
